@@ -1,0 +1,66 @@
+const BASE = import.meta.env.BASE_URL;
+
+const certifications = [
+  {
+    id: 1,
+    title: "Machine Learning Bootcamp: Python, Projects & Deployment",
+    issuer: "Udemy",
+    issuerColor: "#7C3AED",
+    issuerBg: "#F5F3FF",
+    skills: ["Python", "Machine Learning", "Scikit-learn", "Model Deployment", "End-to-End Projects"],
+    image: `${BASE}assets/certificates/ml-bootcamp-placeholder.svg`,
+    credentialUrl: null,
+  },
+  {
+    id: 2,
+    title: "Complete Generative AI Course: RAG, AI Agents & Deployment",
+    issuer: "Udemy",
+    issuerColor: "#7C3AED",
+    issuerBg: "#F5F3FF",
+    skills: ["Generative AI", "RAG", "AI Agents", "LLMs", "Embeddings", "Deployment"],
+    image: `${BASE}assets/certificates/genai-course-placeholder.svg`,
+    credentialUrl: null,
+  },
+  {
+    id: 3,
+    title: "Data Science for Engineers",
+    issuer: "NPTEL",
+    issuerColor: "#D97706",
+    issuerBg: "#FEF3C7",
+    skills: ["Data Science", "Statistics", "Data Analysis", "Machine Learning Foundations"],
+    image: `${BASE}assets/certificates/nptel-data-science-placeholder.svg`,
+    credentialUrl: null,
+  },
+  {
+    id: 4,
+    title: "Basic Java Programming",
+    issuer: "Oracle",
+    issuerColor: "#DC2626",
+    issuerBg: "#FEF2F2",
+    skills: ["Java", "Object-Oriented Programming", "Programming Fundamentals"],
+    image: `${BASE}assets/certificates/oracle-java-placeholder.svg`,
+    credentialUrl: null,
+  },
+  {
+    id: 5,
+    title: "Database Management Using SQL",
+    issuer: "Udemy",
+    issuerColor: "#7C3AED",
+    issuerBg: "#F5F3FF",
+    skills: ["SQL", "Relational Databases", "Queries", "Database Management"],
+    image: `${BASE}assets/certificates/sql-placeholder.svg`,
+    credentialUrl: null,
+  },
+  {
+    id: 6,
+    title: "Basic to Advanced Python Programming",
+    issuer: "Udemy",
+    issuerColor: "#7C3AED",
+    issuerBg: "#F5F3FF",
+    skills: ["Python", "Programming Fundamentals", "Data Structures", "Problem Solving"],
+    image: `${BASE}assets/certificates/python-placeholder.svg`,
+    credentialUrl: null,
+  },
+];
+
+export default certifications;

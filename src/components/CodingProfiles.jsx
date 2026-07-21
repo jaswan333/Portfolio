@@ -30,8 +30,8 @@ function StatBox({ label, value, suffix = "", color }) {
   const n = useCounter(value, inView);
   return (
     <div ref={ref} style={{ textAlign: "center", padding: "1.25rem 0.75rem", borderRadius: 14, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
-      <p style={{ fontSize: "1.75rem", fontWeight: 900, color, margin: 0, lineHeight: 1 }}>{n.toLocaleString()}{suffix}</p>
-      <p style={{ color: "#64748B", fontSize: "0.75rem", fontWeight: 600, marginTop: "0.375rem" }}>{label}</p>
+      <p style={{ fontSize: "1.6rem", fontWeight: 900, color, margin: 0, lineHeight: 1 }}>{n.toLocaleString()}{suffix}</p>
+      <p style={{ color: "#64748B", fontSize: "0.72rem", fontWeight: 600, marginTop: "0.375rem" }}>{label}</p>
     </div>
   );
 }
@@ -41,13 +41,21 @@ const profiles = [
     name: "LeetCode", Icon: SiLeetcode, color: "#F59E0B",
     link: "https://leetcode.com/jaswan",
     description: "Data Structures & Algorithms",
-    stats: [{ label: "Contest Rating", value: 1477 }, { label: "Problems Solved", value: 100, suffix: "+" }, { label: "Global Rank", value: 410238 }],
+    stats: [
+      { label: "Contest Rating", value: 1477 },
+      { label: "Problems Solved", value: 150, suffix: "+" },
+      { label: "Global Rank", value: 410238 },
+    ],
   },
   {
     name: "Skillrack", Icon: TbCode, color: "#2563EB",
     link: "https://www.skillrack.com/jaswan",
     description: "Competitive Programming",
-    stats: [{ label: "Problems Solved", value: 1000, suffix: "+" }, { label: "Bronze Medals", value: 304 }, { label: "Rank", value: 19602 }],
+    stats: [
+      { label: "Problems Solved", value: 1000, suffix: "+" },
+      { label: "Bronze Medals", value: 304 },
+      { label: "Rank", value: 19602 },
+    ],
   },
 ];
 

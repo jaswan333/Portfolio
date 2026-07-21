@@ -1,69 +1,5 @@
 import { motion } from "framer-motion";
-import {
-  SiPython, SiJavascript, SiHtml5, SiCss, SiCplusplus, SiC,
-  SiReact, SiExpress, SiNodedotjs, SiFastapi,
-  SiScikitlearn, SiPandas, SiNumpy, SiPlotly,
-  SiMongodb, SiMysql, SiGit, SiGithub, SiCanva,
-} from "react-icons/si";
-import { FaJava } from "react-icons/fa";
-import { TbApi, TbChartLine, TbBrain, TbChartBar } from "react-icons/tb";
-import { BiLogoVisualStudio } from "react-icons/bi";
-import { RiFileExcel2Line } from "react-icons/ri";
-
-const categories = [
-  {
-    label: "Programming Languages", color: "#2563EB",
-    skills: [
-      { name: "Python", Icon: SiPython },
-      { name: "Java", Icon: FaJava },
-      { name: "C", Icon: SiC },
-      { name: "C++", Icon: SiCplusplus },
-      { name: "JavaScript", Icon: SiJavascript },
-      { name: "HTML5", Icon: SiHtml5 },
-      { name: "CSS3", Icon: SiCss },
-    ],
-  },
-  {
-    label: "Frameworks & Libraries", color: "#7C3AED",
-    skills: [
-      { name: "ReactJS", Icon: SiReact },
-      { name: "ExpressJS", Icon: SiExpress },
-      { name: "NodeJS", Icon: SiNodedotjs },
-      { name: "FastAPI", Icon: SiFastapi },
-      { name: "REST APIs", Icon: TbApi },
-    ],
-  },
-  {
-    label: "AI / Machine Learning", color: "#059669",
-    skills: [
-      { name: "ML", Icon: TbBrain },
-      { name: "Scikit-Learn", Icon: SiScikitlearn },
-      { name: "Pandas", Icon: SiPandas },
-      { name: "NumPy", Icon: SiNumpy },
-      { name: "Matplotlib", Icon: SiPlotly },
-      { name: "Regression", Icon: TbChartLine },
-      { name: "RAG Systems", Icon: TbBrain },
-    ],
-  },
-  {
-    label: "Databases", color: "#DC2626",
-    skills: [
-      { name: "MongoDB", Icon: SiMongodb },
-      { name: "MySQL", Icon: SiMysql },
-    ],
-  },
-  {
-    label: "Tools & Platforms", color: "#D97706",
-    skills: [
-      { name: "Git", Icon: SiGit },
-      { name: "GitHub", Icon: SiGithub },
-      { name: "Power BI", Icon: TbChartBar },
-      { name: "VS Code", Icon: BiLogoVisualStudio },
-      { name: "Excel", Icon: RiFileExcel2Line },
-      { name: "Canva", Icon: SiCanva },
-    ],
-  },
-];
+import skillCategories from "../data/skills";
 
 export default function Skills() {
   return (
@@ -76,34 +12,39 @@ export default function Skills() {
           <p className="section-subtitle">A comprehensive toolkit built through projects, internships, and continuous learning.</p>
         </motion.div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
-          {categories.map((cat, ci) => (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "1.5rem" }}>
+          {skillCategories.map((cat, ci) => (
             <motion.div key={cat.label}
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: ci * 0.07 }}>
-
-              {/* Category label */}
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.25rem" }}>
-                <div style={{ width: 4, height: 20, background: cat.color, borderRadius: 2 }} />
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "#0F172A" }}>{cat.label}</h3>
-                <div style={{ flex: 1, height: 1, background: "#E2E8F0" }} />
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: ci * 0.07 }}
+              className="card"
+              style={{ padding: "1.75rem", minHeight: 220 }}
+            >
+              {/* Header */}
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
+                <div style={{ width: 10, height: 10, borderRadius: "50%", background: cat.color, flexShrink: 0 }} />
+                <h3 style={{ fontSize: "0.95rem", fontWeight: 700, color: "#0F172A", margin: 0 }}>{cat.label}</h3>
               </div>
+              <p style={{ fontSize: "0.8rem", color: "#64748B", marginBottom: "1.25rem", lineHeight: 1.5 }}>{cat.description}</p>
 
-              {/* Skills grid */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              {/* Skill badges */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                 {cat.skills.map((s, si) => (
                   <motion.div key={s.name}
                     initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: si * 0.04 }}
-                    whileHover={{ translateY: -3, boxShadow: `0 4px 16px ${cat.color}18` }}
+                    transition={{ duration: 0.25, delay: si * 0.03 }}
                     style={{
-                      display: "flex", alignItems: "center", gap: "0.625rem",
-                      padding: "0.625rem 1.125rem", borderRadius: 12,
-                      background: "#FFFFFF", border: "1px solid #E2E8F0",
-                      transition: "all 0.22s", cursor: "default",
+                      display: "flex", alignItems: "center", gap: "0.45rem",
+                      padding: "0.4rem 0.875rem", borderRadius: 999,
+                      background: "#F8FAFC", border: "1px solid #E2E8F0",
+                      fontSize: "0.8rem", fontWeight: 600, color: "#1E293B",
+                      whiteSpace: "nowrap", cursor: "default",
+                      transition: "all 0.2s",
                     }}
+                    whileHover={{ borderColor: cat.color, color: cat.color, background: "#FFFFFF" }}
                   >
-                    <s.Icon size={18} style={{ color: cat.color, flexShrink: 0 }} />
-                    <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1E293B", whiteSpace: "nowrap" }}>{s.name}</span>
+                    <s.Icon size={14} style={{ color: cat.color, flexShrink: 0 }} />
+                    {s.name}
                   </motion.div>
                 ))}
               </div>

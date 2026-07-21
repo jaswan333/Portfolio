@@ -2,57 +2,11 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoChatbubbleEllipses, IoClose, IoSend } from "react-icons/io5";
 
-const KB = `
-JASWAN L — PORTFOLIO KNOWLEDGE BASE
-
-NAME: Jaswan L
-ROLE: AI Engineer | MERN Developer | Problem Solver
-EMAIL: jaswan.l2024aids@sece.ac.in
-PHONE: +91 9342984498
-GITHUB: https://github.com/jaswan333
-LINKEDIN: https://www.linkedin.com/in/jaswan-l-28b6a5333
-
-EDUCATION:
-- Sri Eshwar College of Engineering — B.E Electronics and Communication Engineering (2024–2028) — CGPA: 8.27
-- KSR Matric Public Higher Secondary School — Class XII — 95.2%
-- IVL Matric Higher Secondary School — Class X — 91.1%
-
-SKILLS:
-Languages: Python, Java, C, C++, JavaScript, HTML5, CSS3
-Frameworks: ReactJS, ExpressJS, NodeJS, FastAPI, REST APIs
-AI/ML: Machine Learning, Scikit-Learn, Pandas, NumPy, Matplotlib, Linear Regression, RAG Systems
-Databases: MongoDB, MySQL
-Tools: Git, GitHub, Power BI, VS Code, Excel, Canva
-
-EXPERIENCE:
-MERN Stack Developer Intern (2024) — Built React frontends, Express APIs, MongoDB collections, full-stack integration.
-
-PROJECTS:
-1. Voice4Farmers — AI-powered multilingual voice assistant for farmers. Tech: Python, FastAPI, Twilio, RAG, gTTS. Category: AI
-2. AI YouTube Tutorial Recommender — Recommends educational videos using ML. Tech: Python, Flask, Scikit-Learn, Linear Regression. Category: AI, ML
-3. Hospital Management System — Full-stack hospital platform. Tech: React, NodeJS, ExpressJS, MongoDB. Category: Full Stack
-4. Book Finder — Book discovery using Google Books API. Tech: React, Google Books API. Category: Full Stack
-
-ACHIEVEMENTS:
-- Top 10 Finalist at PEC Hacks 3.0 (2025)
-- EY Techathon 6.0 Round 2 Shortlisted (2025)
-- Runner Up at Creatathon (2024)
-- LeetCode 100+ Problems Solved, Rating: 1477, Global Rank: 410238
-- Skillrack 1000+ Problems Solved, 304 Bronze Medals, Rank: 19602
-
-CERTIFICATIONS:
-- Data Science For Engineers — NPTEL
-- Basic Java Programming — Udemy
-- Database Management using SQL — Udemy
-- Machine Learning Bootcamp — Udemy
-- Advanced Python Programming — Udemy
-`;
-
 function getAnswer(q) {
   const query = q.toLowerCase();
 
   if (/name|who (is|are) (you|jaswan)|introduce/i.test(query))
-    return "Jaswan L is an AI Engineer and MERN Developer, currently pursuing B.E in Electronics and Communication Engineering at Sri Eshwar College of Engineering (2024–2028).";
+    return "Jaswan L is an AI/ML Engineer and B.Tech Artificial Intelligence and Data Science student at Sri Eshwar College of Engineering (2024–2028), maintaining a CGPA of 8.40.";
 
   if (/email|contact|reach/i.test(query))
     return "You can reach Jaswan at jaswan.l2024aids@sece.ac.in or call +91 9342984498.";
@@ -64,43 +18,55 @@ function getAnswer(q) {
     return "Jaswan's LinkedIn: https://www.linkedin.com/in/jaswan-l-28b6a5333";
 
   if (/skill|tech|language|framework|tool/i.test(query))
-    return "Jaswan's tech stack includes Python, JavaScript, React, Node.js, Express, FastAPI, MongoDB, MySQL, Machine Learning, Scikit-Learn, Pandas, NumPy, Git, and more.";
+    return "Jaswan's tech stack: Python, JavaScript, Java, C, C++, React, Node.js, Express, FastAPI, Streamlit, LangChain, Scikit-learn, Pandas, NumPy, RAG, AI Agents, LLMs, ChromaDB, MongoDB, MySQL, Git, AWS EC2, and more.";
 
   if (/project/i.test(query))
-    return "Jaswan has built: (1) Voice4Farmers — AI voice assistant for farmers using RAG & FastAPI, (2) AI YouTube Recommender — ML-based video recommendation, (3) Hospital Management System — Full MERN stack platform, (4) Book Finder — React + Google Books API.";
+    return "Jaswan has built 8 projects: (1) Edge AI Industrial Digital Twin, (2) Voice4Farmers — multilingual AI for farmers, (3) ScholarAI — Agentic AI scholarship assistant, (4) Dr. ML — medical risk prediction, (5) Plant Disease Detection — computer vision, (6) AI YouTube Recommender, (7) Hospital Management System, (8) Book Finder.";
 
   if (/voice4farm/i.test(query))
-    return "Voice4Farmers is an AI-powered multilingual voice assistant helping farmers access agricultural information through voice calls, built with Python, FastAPI, Twilio, RAG, and gTTS.";
+    return "Voice4Farmers is a multilingual AI voice and web platform for farmers using RAG, speech recognition, gTTS, Twilio, FastAPI, and React. Supports Tamil, Hindi, and English.";
+
+  if (/scholar/i.test(query))
+    return "ScholarAI is an Agentic AI scholarship and government-scheme recommendation platform using LangChain, Groq API, RAG, ChromaDB, and Sentence Transformers.";
+
+  if (/dr.?ml|medical|health|diabetes|heart/i.test(query))
+    return "Dr. ML is a healthcare risk-prediction platform for Diabetes and Heart Disease using Scikit-learn, FastAPI, Streamlit, and AWS EC2.";
+
+  if (/plant|disease|crop|vision/i.test(query))
+    return "Plant Disease Detection uses computer vision and OpenCV to classify crop diseases from uploaded images and provide a plant health score.";
+
+  if (/digital.?twin|industrial|edge/i.test(query))
+    return "The Edge AI Industrial Digital Twin predicts machine failure probability, equipment health, energy consumption, and provides AI-generated maintenance recommendations using XGBoost and FastAPI.";
 
   if (/hospital/i.test(query))
-    return "Hospital Management System is a full-stack platform with patient registration, doctor scheduling, appointment booking, online pharmacy, and role-based access, built with React, NodeJS, ExpressJS, and MongoDB.";
+    return "Hospital Management System is a full-stack MERN platform with patient registration, doctor scheduling, appointment booking, and online pharmacy.";
 
   if (/youtube|recommender/i.test(query))
-    return "The AI YouTube Tutorial Recommender suggests educational videos using sentiment analysis, engagement metrics, and trend prediction, built with Python, Flask, and Scikit-Learn.";
+    return "The AI YouTube Tutorial Recommender suggests educational videos using sentiment analysis, engagement metrics, and trend prediction, built with Python, Flask, and Scikit-learn.";
 
   if (/book/i.test(query))
-    return "Book Finder is a book discovery platform using Google Books API, built with React. Users can search books, explore categories, and view details.";
+    return "Book Finder is a responsive book-discovery app using Google Books API, built with React.";
 
   if (/education|college|university|school|degree|cgpa|gpa/i.test(query))
-    return "Jaswan is studying B.E Electronics and Communication Engineering at Sri Eshwar College of Engineering (2024–2028) with a CGPA of 8.27. Completed Class XII with 95.2% and Class X with 91.1%.";
+    return "Jaswan is studying B.Tech Artificial Intelligence and Data Science at Sri Eshwar College of Engineering (2024–2028), CGPA 8.40. Class XII: 95.2% (KSR Matric). Class X: 91.1% (IVL Matric).";
 
-  if (/experience|intern|work/i.test(query))
-    return "Jaswan completed a MERN Stack Developer Internship in 2024, working on React frontends, Express APIs, MongoDB database design, and full-stack integration.";
+  if (/experience|intern|work|algotutor/i.test(query))
+    return "Jaswan has two internships: (1) Agentic AI Intern at Algotutor (2026) — built ScholarAI using LangChain, RAG, ChromaDB. (2) MERN Stack Developer Intern (2024) — React, Node.js, Express, MongoDB.";
 
-  if (/achiev|hackathon|award|win|leetcode|skillrack|competi/i.test(query))
-    return "Key achievements: Top 10 at PEC Hacks 3.0, EY Techathon 6.0 Round 2 shortlisted, Runner Up at Creatathon, LeetCode 100+ problems (rating 1477), Skillrack 1000+ problems with 304 bronze medals.";
+  if (/achiev|hackathon|award|win|pec|ey|creatathon|fixforward|bharat/i.test(query))
+    return "Achievements: Top 10 at PEC Hacks 3.0 (2025), Finalist at FixForward Ideathon (2026), Finalist at AI for Bharat Hackathon by Hack2Skill & AWS (2026), Final Round at EY Techathon 6.0 (2025), Runner-up at Creatathon (2024).";
+
+  if (/leetcode|skillrack|coding|competi/i.test(query))
+    return "LeetCode: Rating 1477, 150+ problems solved, Global Rank 410,238. Skillrack: 1000+ problems, 304 Bronze Medals, Rank 19,602.";
 
   if (/certif/i.test(query))
-    return "Certifications: Data Science For Engineers (NPTEL), Basic Java Programming, Database Management using SQL, Machine Learning Bootcamp, and Advanced Python Programming — all from Udemy/NPTEL.";
+    return "Certifications: ML Bootcamp (Udemy), Complete Generative AI Course — RAG & AI Agents (Udemy), Data Science for Engineers (NPTEL), Basic Java (Oracle), Database Management SQL (Udemy), Python Programming (Udemy).";
 
   if (/resume|cv/i.test(query))
-    return "You can download or view Jaswan's resume from the Resume section of this portfolio, or directly via the Google Drive link.";
+    return "You can download Jaswan's resume from the Download Resume button in the hero section or the footer.";
 
-  if (/ai|machine learning|ml/i.test(query))
-    return "Jaswan specializes in AI & ML using Python, Scikit-Learn, Pandas, NumPy, and RAG systems. He has built real-world AI applications including Voice4Farmers and the YouTube Recommender.";
-
-  if (/mern|fullstack|full.?stack|react|node/i.test(query))
-    return "Jaswan is a MERN stack developer proficient in React, Node.js, Express.js, and MongoDB — with real project experience in Hospital Management System and Book Finder.";
+  if (/rag|langchain|agent|generat|llm|embed/i.test(query))
+    return "Jaswan works with LangChain, Groq API, RAG, AI Agents, LLMs, Embeddings, Semantic Search, ChromaDB, and Sentence Transformers for Generative and Agentic AI development.";
 
   return "I couldn't find that information in Jaswan's portfolio. Try asking about his skills, projects, education, experience, achievements, or certifications!";
 }

@@ -1,43 +1,50 @@
+const BASE = import.meta.env.BASE_URL;
+
 const achievements = [
   {
     id: 1,
     title: "Top 10 Finalist — PEC Hacks 3.0",
-    description:
-      "Secured a Top 10 position among hundreds of teams at PEC Hacks 3.0, a national-level hackathon organized by Pondicherry Engineering College.",
+    org: "Panimalar Engineering College",
+    type: "National-Level Hackathon",
     year: "2025",
-    icon: "🏆",
+    description: "Secured a Top 10 finalist position in a national-level hackathon by developing and presenting a working technical solution.",
+    image: `${BASE}assets/achievements/pec-placeholder.svg`,
   },
   {
     id: 2,
-    title: "Round 2 Shortlisted — EY Techathon 6.0",
-    description:
-      "Shortlisted for Round 2 in EY Techathon 6.0, a prestigious technology challenge conducted by Ernst & Young across engineering colleges.",
-    year: "2025",
-    icon: "🎯",
+    title: "Finalist — FixForward Ideathon",
+    org: "HYRUP",
+    type: "Ideathon",
+    year: "2026",
+    description: "Selected as a finalist in the FixForward Ideathon, demonstrating innovative problem-solving and technical execution.",
+    image: `${BASE}assets/achievements/fixforward-placeholder.svg`,
   },
   {
     id: 3,
-    title: "Runner Up — Creatathon",
-    description:
-      "Achieved Runner Up position at Creatathon, demonstrating creative problem-solving and technical execution under competition pressure.",
-    year: "2024",
-    icon: "🥈",
+    title: "Finalist — AI for Bharat Hackathon",
+    org: "Hack2Skill & AWS",
+    type: "National Hackathon",
+    year: "2026",
+    description: "Built and submitted a qualified prototype demonstrating technical execution using generative AI and AWS technologies to address a real-world challenge for India.",
+    image: `${BASE}assets/achievements/ai-for-bharat-placeholder.svg`,
   },
   {
     id: 4,
-    title: "LeetCode — 100+ Problems Solved",
-    description:
-      "Solved 100+ problems on LeetCode with a contest rating of 1477, demonstrating strong data structures and algorithm skills.",
-    year: "2024",
-    icon: "💻",
+    title: "Final Round Shortlisted — EY Techathon 6.0",
+    org: "Ernst & Young",
+    type: "Technology Challenge",
+    year: "2025",
+    description: "Advanced to the final stage and developed a functional prototype for the assigned technology challenge.",
+    image: `${BASE}assets/achievements/ey-techathon-placeholder.svg`,
   },
   {
     id: 5,
-    title: "Skillrack — 1000+ Problems Solved",
-    description:
-      "Achieved 1000+ problem solutions on Skillrack with 304 Bronze Medals and a rank of 19602, reflecting consistent coding practice.",
+    title: "Runner-up — Creatathon",
+    org: "Sri Eshwar College of Engineering",
+    type: "Inter-College Hackathon",
     year: "2024",
-    icon: "⚡",
+    description: "Achieved Runner-up position at Creatathon, demonstrating creative problem-solving and technical execution under competition pressure.",
+    image: `${BASE}assets/achievements/creatathon-placeholder.svg`,
   },
 ];
 

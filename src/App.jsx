@@ -9,7 +9,6 @@ import Projects from "./components/Projects";
 import Achievements from "./components/Achievements";
 import CodingProfiles from "./components/CodingProfiles";
 import Certifications from "./components/Certifications";
-import Resume from "./components/Resume";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PortfolioAssistant from "./components/PortfolioAssistant";
@@ -29,7 +28,6 @@ export default function App() {
         <Achievements />
         <CodingProfiles />
         <Certifications />
-        <Resume />
         <Contact />
       </main>
       <Footer />
