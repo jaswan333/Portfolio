@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaDownload, FaArrowRight } from "react-icons/fa";
 import { GITHUB, LINKEDIN, RESUME_URL } from "../data/links";
+import heroProfile from "../assets/images/hero-profile.jpg";
 
 const roles = ["AI Engineer", "Generative AI Developer", "Agentic AI Builder", "Machine Learning Developer"];
 const stats = [
@@ -23,10 +24,13 @@ export default function Hero() {
     <section id="hero" className="hero">
       <img
         className="hero-photo"
-        src={`${import.meta.env.BASE_URL}profile.jpg`}
-        alt="Jaswan L"
+        src={heroProfile}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="high"
       />
-      <div className="hero-veil" />
+      <div className="hero-veil" aria-hidden="true" />
       <div className="container">
         <div className="hero-copy">
           <motion.div

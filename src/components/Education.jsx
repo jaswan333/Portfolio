@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaSchool } from "react-icons/fa";
 import { onSpot } from "../lib/onSpot";
+import asset from "../data/media";
 
 const edu = [
   {
@@ -57,7 +58,7 @@ export default function Education() {
               <span className="edu-portrait-orb edu-portrait-orb-a" aria-hidden="true" />
               <span className="edu-portrait-orb edu-portrait-orb-b" aria-hidden="true" />
               <motion.img
-                src={`${import.meta.env.BASE_URL}assets/education/jaswan-academic-cutout.png`}
+                src={asset("education/academic-cutout.png")}
                 alt="Jaswan L, B.Tech Artificial Intelligence and Data Science student"
                 className="edu-portrait-img"
                 animate={{ y: [0, -8, 0] }}

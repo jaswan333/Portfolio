@@ -1,4 +1,4 @@
-const BASE = import.meta.env.BASE_URL;
+import asset from "./media";
 
 const achievements = [
   {
@@ -11,7 +11,7 @@ const achievements = [
     color: "#4da3ff",
     description:
       "Secured a Top 10 finalist position by developing and presenting a working technical solution at a national hackathon.",
-    image: `${BASE}assets/achievements/pec-placeholder.jpeg`,
+    image: asset("achievements/pec-placeholder.jpeg"),
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const achievements = [
     color: "#e85d4c",
     description:
       "CIH'26 — Coimbatore Innovation Hackathon 2026, a 24-hour challenge held on 4th & 5th August 2026, organised by AIC RAISE and Rathinam Global Deemed to be University.",
-    image: `${BASE}assets/achievements/cih-2026.jpg`,
+    image: asset("achievements/cih-2026.jpg"),
   },
   {
     id: 3,
@@ -35,7 +35,7 @@ const achievements = [
     color: "#f5c16c",
     description:
       "Achieved Runner-up at SECE Creatathon — an on-campus build sprint focused on creative problem-solving and working prototypes.",
-    image: `${BASE}assets/achievements/creatathon-2024.jpg`,
+    image: asset("achievements/creatathon-2024.jpg"),
   },
   {
     id: 4,
@@ -47,7 +47,7 @@ const achievements = [
     color: "#2dd4bf",
     description:
       "Neoverse'26 — 24-hour national-level AI hackathon organised by the Department of Computing — AI & ML, CIT, in collaboration with SDC, held on 7th & 8th March 2026.",
-    image: `${BASE}assets/achievements/neoverse-2026.jpg`,
+    image: asset("achievements/neoverse-2026.jpg"),
   },
   {
     id: 5,
@@ -59,7 +59,7 @@ const achievements = [
     color: "#3ecf9a",
     description:
       "Qualified as a finalist in a national hackathon focused on real-world AI solutions for India, powered by AWS.",
-    image: `${BASE}assets/achievements/ai-for-bharat-placeholder.png`,
+    image: asset("achievements/ai-for-bharat-placeholder.png"),
   },
   {
     id: 6,
@@ -71,7 +71,7 @@ const achievements = [
     color: "#8b9dc3",
     description:
       "Selected as a finalist in the FixForward Ideathon for innovative problem framing and technical execution.",
-    image: `${BASE}assets/achievements/fixforward-placeholder.png`,
+    image: asset("achievements/fixforward-placeholder.png"),
   },
   {
     id: 7,
@@ -83,7 +83,7 @@ const achievements = [
     color: "#c9a46a",
     description:
       "Advanced to the final round and delivered a prototype for the assigned enterprise technology challenge.",
-    image: `${BASE}assets/achievements/ey-techathon-placeholder.png`,
+    image: asset("achievements/ey-techathon-placeholder.png"),
   },
 ];
 

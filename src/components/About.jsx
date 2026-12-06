@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FaBrain, FaRobot, FaCloudUploadAlt, FaCodeBranch } from "react-icons/fa";
 import { onSpot } from "../lib/onSpot";
+import asset from "../data/media";
 
 const pillars = [
   {
@@ -66,7 +67,7 @@ export default function About() {
             className="portrait-frame about-portrait"
           >
             <img
-              src={`${import.meta.env.BASE_URL}assets/jaswan-portrait.jpg`}
+              src={asset("education/academic-cutout.png")}
               alt="Jaswan L — AI & Data Science student"
             />
             <div className="portrait-caption about-caption">

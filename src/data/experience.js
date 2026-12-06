@@ -1,4 +1,4 @@
-const BASE = import.meta.env.BASE_URL;
+import asset from "./media";
 
 const experience = [
   {
@@ -27,7 +27,7 @@ const experience = [
       "RAG",
       "AI Agents",
     ],
-    certificate: `${BASE}assets/experience/aspire-intern.png`,
+    certificate: asset("experience/aspire-intern.png"),
     project: "DataSentinel",
   },
   {

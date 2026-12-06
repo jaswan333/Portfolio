@@ -1,4 +1,4 @@
-const BASE = import.meta.env.BASE_URL;
+import asset from "./media";
 
 /** Display order = importance (1 → 9). `featured` = on resume highlight. */
 const certifications = [
@@ -11,7 +11,7 @@ const certifications = [
     accent: "#9b7bff",
     categories: ["ai-data", "resume"],
     skills: ["Python", "Machine Learning", "Scikit-learn", "Model deployment", "End-to-end projects"],
-    image: `${BASE}certificates/Machine_LEarning.png`,
+    image: asset("certificates/machine-learning-bootcamp.png"),
     credentialUrl: null,
   },
   {
@@ -23,7 +23,7 @@ const certifications = [
     accent: "#d97757",
     categories: ["ai-data", "resume"],
     skills: ["Claude", "AI development", "Anthropic stack", "Production AI patterns"],
-    image: `${BASE}certificates/claude-developer-professional.jpg`,
+    image: asset("certificates/claude-developer-professional.jpg"),
     credentialUrl: "https://www.credly.com/go/JbOeCEyd",
   },
   {
@@ -35,7 +35,7 @@ const certifications = [
     accent: "#f5c16c",
     categories: ["ai-data", "resume"],
     skills: ["Data science", "Statistics", "Data analysis", "ML foundations"],
-    image: `${BASE}certificates/nptel-data-science-placeholder.png`,
+    image: asset("certificates/nptel-data-science-placeholder.png"),
     credentialUrl: null,
   },
   {
@@ -47,7 +47,7 @@ const certifications = [
     accent: "#2ee6c5",
     categories: ["ai-data", "resume"],
     skills: ["Generative AI", "RAG", "AI agents", "LLMs", "Embeddings", "Deployment"],
-    image: `${BASE}assets/certificates/genai-course-placeholder.svg`,
+    image: asset("certificates/genai-course-placeholder.svg"),
     credentialUrl: null,
   },
   {
@@ -59,7 +59,7 @@ const certifications = [
     accent: "#38bdf8",
     categories: ["language", "resume"],
     skills: ["Business English", "Listening", "Reading", "Speaking", "Writing", "B1"],
-    image: `${BASE}certificates/linguaskill-business.jpg`,
+    image: asset("certificates/linguaskill-business.jpg"),
     credentialUrl: null,
     verifyId: "LB0000011345",
   },
@@ -72,7 +72,7 @@ const certifications = [
     accent: "#86efac",
     categories: ["engineering", "resume"],
     skills: ["Python", "Programming fundamentals", "Data structures", "Problem solving"],
-    image: `${BASE}certificates/python-placeholder.png`,
+    image: asset("certificates/python-placeholder.png"),
     credentialUrl: null,
   },
   {
@@ -84,7 +84,7 @@ const certifications = [
     accent: "#7dd3fc",
     categories: ["engineering", "resume"],
     skills: ["SQL", "Relational databases", "Queries", "Database management"],
-    image: `${BASE}certificates/sql-placeholder.png`,
+    image: asset("certificates/sql-placeholder.png"),
     credentialUrl: null,
   },
   {
@@ -96,7 +96,7 @@ const certifications = [
     accent: "#e85d4c",
     categories: ["language"],
     skills: ["Design thinking", "Innovation", "User-centered problem solving", "Elite — 72%"],
-    image: `${BASE}certificates/design-thinking-nptel.jpg`,
+    image: asset("certificates/design-thinking-nptel.jpg"),
     credentialUrl: null,
     verifyId: "NPTEL26MG51S353703198",
   },
@@ -109,7 +109,7 @@ const certifications = [
     accent: "#fb7185",
     categories: ["engineering"],
     skills: ["Java", "Object-oriented programming", "Programming fundamentals"],
-    image: `${BASE}certificates/oracle-java-placeholder.png`,
+    image: asset("certificates/oracle-java-placeholder.png"),
     credentialUrl: null,
   },
 ];
