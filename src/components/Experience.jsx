@@ -1,54 +1,122 @@
-import { motion } from "framer-motion";
-import { FaBriefcase } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaTimes } from "react-icons/fa";
 import experience from "../data/experience";
+import { onSpot } from "../lib/onSpot";
 
 export default function Experience() {
+  const [cert, setCert] = useState(null);
+
+  useEffect(() => {
+    const fn = (e) => {
+      if (e.key === "Escape") setCert(null);
+    };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, []);
+
   return (
-    <section id="experience" className="section-white">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="section-header">
-          <p className="section-label">Professional Journey</p>
-          <h2 className="section-title">Work Experience</h2>
-        </motion.div>
+    <section id="experience" className="section experience-section">
+      <div className="exp-section-glow" aria-hidden="true" />
+      <div className="container exp-inner">
+        <div className="section-head">
+          <p className="kicker">Internships</p>
+          <h2 className="section-title exp-section-title">Industry experience.</h2>
+          <p className="section-sub exp-section-sub">
+            AI/ML and agentic application work — from capstone security systems to scholarship intelligence and full-stack delivery.
+          </p>
+        </div>
 
-        <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+        <div className="exp-list">
           {experience.map((exp, i) => (
-            <motion.div key={exp.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="card" style={{ padding: "2rem", position: "relative", overflow: "hidden" }}>
-              <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 4, background: "#2563EB" }} />
+            <motion.article
+              key={exp.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+              whileHover={{ y: -4 }}
+              className={`exp-role-card spot${exp.certificate ? " exp-role-card--has-cert" : ""}`}
+              style={{ "--card-accent": exp.color }}
+              onMouseMove={onSpot}
+            >
+              <div className="exp-role-bar" aria-hidden="true" />
 
-              <div style={{ display: "flex", gap: "1.25rem", alignItems: "flex-start", flexWrap: "wrap" }}>
-                <div style={{ width: 48, height: 48, borderRadius: 14, background: "#EFF6FF", border: "1px solid #BFDBFE", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <FaBriefcase size={18} style={{ color: "#2563EB" }} />
-                </div>
-                <div style={{ flex: 1, minWidth: 260 }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", marginBottom: "0.25rem" }}>
-                    <h3 style={{ color: "#0F172A", fontWeight: 800, fontSize: "1.05rem" }}>{exp.role}</h3>
-                    <span className="badge" style={{ background: "#F0FDF4", color: "#15803D" }}>{exp.year}</span>
+              <div className={exp.certificate ? "exp-role-layout" : undefined}>
+                <div className="exp-role-body">
+                  <div className="exp-role-tags">
+                    {exp.featured && <span className="exp-tag exp-tag--featured">Featured</span>}
+                    <span className="exp-tag">{exp.year}</span>
+                    {exp.project && <span className="exp-tag">Project · {exp.project}</span>}
                   </div>
-                  <p style={{ color: "#2563EB", fontSize: "0.875rem", fontWeight: 600, marginBottom: "0.75rem" }}>{exp.org}</p>
-                  <p style={{ color: "#64748B", fontSize: "0.9rem", lineHeight: 1.7, marginBottom: "1.25rem" }}>{exp.description}</p>
-
-                  <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem", marginBottom: "1.25rem" }}>
-                    {exp.responsibilities.map((pt, j) => (
-                      <li key={j} style={{ display: "flex", gap: "0.75rem", alignItems: "flex-start", color: "#64748B", fontSize: "0.9rem", lineHeight: 1.65 }}>
-                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#2563EB", flexShrink: 0, marginTop: "0.55rem" }} />
-                        {pt}
-                      </li>
+                  <h3 className="exp-role-title">{exp.role}</h3>
+                  <p className="exp-role-org">{exp.org}</p>
+                  {exp.program && <p className="exp-role-program">{exp.program}</p>}
+                  <p className="exp-role-desc">{exp.description}</p>
+                  <ul className="exp-role-points">
+                    {exp.responsibilities.slice(0, 4).map((pt) => (
+                      <li key={pt}>{pt}</li>
                     ))}
                   </ul>
-
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                    {exp.technologies.map(t => (
-                      <span key={t} className="badge">{t}</span>
+                  <div className="exp-tech-row">
+                    {exp.technologies.map((t) => (
+                      <span key={t} className="exp-tech">
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>
+
+                {exp.certificate && (
+                  <button
+                    type="button"
+                    className="exp-cert-side"
+                    onClick={() => setCert(exp)}
+                    aria-label={`Open ${exp.org} certificate`}
+                  >
+                    <span className="exp-cert-frame">
+                      <img src={exp.certificate} alt={`${exp.org} internship certificate`} />
+                    </span>
+                    <span className="exp-cert-hint">Tap to enlarge</span>
+                  </button>
+                )}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
+
+      <AnimatePresence>
+        {cert && (
+          <motion.div
+            className="modal-back"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setCert(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="exp-cert-modal"
+            >
+              <div className="exp-cert-modal-head">
+                <p>{cert.org} · Certificate</p>
+                <button type="button" onClick={() => setCert(null)} className="btn-ghost exp-cert-close">
+                  <FaTimes />
+                </button>
+              </div>
+              <img
+                src={cert.certificate}
+                alt=""
+                style={{ maxHeight: "70vh", objectFit: "contain", background: "#fff" }}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

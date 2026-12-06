@@ -1,210 +1,281 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IoChatbubbleEllipses, IoClose, IoSend } from "react-icons/io5";
+import { IoChatbubbleEllipses, IoClose, IoSend, IoSparkles, IoRefresh } from "react-icons/io5";
+import {
+  getPortfolioAnswer,
+  renderMessageParts,
+  QUICK_PROMPTS,
+  typingDelayMs,
+} from "../lib/portfolioAssistant";
 
-function getAnswer(q) {
-  const query = q.toLowerCase();
+const WELCOME =
+  "Hi — I'm the portfolio guide for Jaswan. Ask about projects, internships, hackathons, certs, or how to reach him. Answers come from this site, not a live model.";
 
-  if (/name|who (is|are) (you|jaswan)|introduce/i.test(query))
-    return "Jaswan L is an AI/ML Engineer and B.Tech Artificial Intelligence and Data Science student at Sri Eshwar College of Engineering (2024–2028), maintaining a CGPA of 8.40.";
-
-  if (/email|contact|reach/i.test(query))
-    return "You can reach Jaswan at jaswan.l2024aids@sece.ac.in or call +91 9342984498.";
-
-  if (/github/i.test(query))
-    return "Jaswan's GitHub: https://github.com/jaswan333";
-
-  if (/linkedin/i.test(query))
-    return "Jaswan's LinkedIn: https://www.linkedin.com/in/jaswan-l-28b6a5333";
-
-  if (/skill|tech|language|framework|tool/i.test(query))
-    return "Jaswan's tech stack: Python, JavaScript, Java, C, C++, React, Node.js, Express, FastAPI, Streamlit, LangChain, Scikit-learn, Pandas, NumPy, RAG, AI Agents, LLMs, ChromaDB, MongoDB, MySQL, Git, AWS EC2, and more.";
-
-  if (/project/i.test(query))
-    return "Jaswan has built 8 projects: (1) Edge AI Industrial Digital Twin, (2) Voice4Farmers — multilingual AI for farmers, (3) ScholarAI — Agentic AI scholarship assistant, (4) Dr. ML — medical risk prediction, (5) Plant Disease Detection — computer vision, (6) AI YouTube Recommender, (7) Hospital Management System, (8) Book Finder.";
-
-  if (/voice4farm/i.test(query))
-    return "Voice4Farmers is a multilingual AI voice and web platform for farmers using RAG, speech recognition, gTTS, Twilio, FastAPI, and React. Supports Tamil, Hindi, and English.";
-
-  if (/scholar/i.test(query))
-    return "ScholarAI is an Agentic AI scholarship and government-scheme recommendation platform using LangChain, Groq API, RAG, ChromaDB, and Sentence Transformers.";
-
-  if (/dr.?ml|medical|health|diabetes|heart/i.test(query))
-    return "Dr. ML is a healthcare risk-prediction platform for Diabetes and Heart Disease using Scikit-learn, FastAPI, Streamlit, and AWS EC2.";
-
-  if (/plant|disease|crop|vision/i.test(query))
-    return "Plant Disease Detection uses computer vision and OpenCV to classify crop diseases from uploaded images and provide a plant health score.";
-
-  if (/digital.?twin|industrial|edge/i.test(query))
-    return "The Edge AI Industrial Digital Twin predicts machine failure probability, equipment health, energy consumption, and provides AI-generated maintenance recommendations using XGBoost and FastAPI.";
-
-  if (/hospital/i.test(query))
-    return "Hospital Management System is a full-stack MERN platform with patient registration, doctor scheduling, appointment booking, and online pharmacy.";
-
-  if (/youtube|recommender/i.test(query))
-    return "The AI YouTube Tutorial Recommender suggests educational videos using sentiment analysis, engagement metrics, and trend prediction, built with Python, Flask, and Scikit-learn.";
-
-  if (/book/i.test(query))
-    return "Book Finder is a responsive book-discovery app using Google Books API, built with React.";
-
-  if (/education|college|university|school|degree|cgpa|gpa/i.test(query))
-    return "Jaswan is studying B.Tech Artificial Intelligence and Data Science at Sri Eshwar College of Engineering (2024–2028), CGPA 8.40. Class XII: 95.2% (KSR Matric). Class X: 91.1% (IVL Matric).";
-
-  if (/experience|intern|work|algotutor/i.test(query))
-    return "Jaswan has two internships: (1) Agentic AI Intern at Algotutor (2026) — built ScholarAI using LangChain, RAG, ChromaDB. (2) MERN Stack Developer Intern (2024) — React, Node.js, Express, MongoDB.";
-
-  if (/achiev|hackathon|award|win|pec|ey|creatathon|fixforward|bharat/i.test(query))
-    return "Achievements: Top 10 at PEC Hacks 3.0 (2025), Finalist at FixForward Ideathon (2026), Finalist at AI for Bharat Hackathon by Hack2Skill & AWS (2026), Final Round at EY Techathon 6.0 (2025), Runner-up at Creatathon (2024).";
-
-  if (/leetcode|skillrack|coding|competi/i.test(query))
-    return "LeetCode: Rating 1477, 150+ problems solved, Global Rank 410,238. Skillrack: 1000+ problems, 304 Bronze Medals, Rank 19,602.";
-
-  if (/certif/i.test(query))
-    return "Certifications: ML Bootcamp (Udemy), Complete Generative AI Course — RAG & AI Agents (Udemy), Data Science for Engineers (NPTEL), Basic Java (Oracle), Database Management SQL (Udemy), Python Programming (Udemy).";
-
-  if (/resume|cv/i.test(query))
-    return "You can download Jaswan's resume from the Download Resume button in the hero section or the footer.";
-
-  if (/rag|langchain|agent|generat|llm|embed/i.test(query))
-    return "Jaswan works with LangChain, Groq API, RAG, AI Agents, LLMs, Embeddings, Semantic Search, ChromaDB, and Sentence Transformers for Generative and Agentic AI development.";
-
-  return "I couldn't find that information in Jaswan's portfolio. Try asking about his skills, projects, education, experience, achievements, or certifications!";
+function MessageBody({ text, from }) {
+  if (from === "user") return <p className="assistant-msg-text">{text}</p>;
+  const parts = renderMessageParts(text);
+  return (
+    <p className="assistant-msg-text">
+      {parts.map((part) =>
+        part.type === "link" ? (
+          <a
+            key={part.key}
+            href={part.href}
+            target="_blank"
+            rel="noreferrer"
+            className="assistant-msg-link"
+          >
+            {part.label}
+          </a>
+        ) : (
+          <span key={part.key}>{part.value}</span>
+        ),
+      )}
+    </p>
+  );
 }
-
-const SUGGESTIONS = ["What projects has Jaswan built?", "What are his skills?", "Tell me about his education", "Any achievements?"];
 
 export default function PortfolioAssistant() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    { from: "bot", text: "Hi! I'm Jaswan's portfolio assistant 👋 Ask me anything about his skills, projects, experience, or achievements." }
-  ]);
+  const [messages, setMessages] = useState([{ id: "welcome", from: "bot", text: WELCOME }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const endRef = useRef(null);
+  const inputRef = useRef(null);
+  const msgId = useRef(0);
+  const listId = useId();
+
+  const nextMsgId = (prefix) => {
+    msgId.current += 1;
+    return `${prefix}-${msgId.current}`;
+  };
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, typing]);
+  }, [messages, typing, open]);
 
-  const send = (q) => {
-    const text = (q || input).trim();
-    if (!text) return;
-    setMessages(m => [...m, { from: "user", text }]);
+  useEffect(() => {
+    if (open) {
+      const t = setTimeout(() => inputRef.current?.focus(), 280);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [open]);
+
+  const resetChat = () => {
+    setMessages([{ id: nextMsgId("welcome"), from: "bot", text: WELCOME }]);
     setInput("");
-    setTyping(true);
-    setTimeout(() => {
-      setTyping(false);
-      setMessages(m => [...m, { from: "bot", text: getAnswer(text) }]);
-    }, 700);
+    setTyping(false);
   };
 
-  return (
-    <>
-      {/* Floating Button */}
-      <motion.button
-        initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2, type: "spring" }}
-        onClick={() => setOpen(o => !o)}
-        style={{
-          position: "fixed", bottom: "2rem", right: "2rem", zIndex: 999,
-          width: 56, height: 56, borderRadius: "50%",
-          background: "#2563EB", color: "#fff", border: "none", cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center",
-          boxShadow: "0 8px 24px rgba(37,99,235,0.4)",
-          fontSize: "1.5rem",
-        }}
-        whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}
-      >
-        {open ? <IoClose size={24} /> : <IoChatbubbleEllipses size={24} />}
-      </motion.button>
+  const send = (q) => {
+    const text = (q ?? input).trim();
+    if (!text || typing) return;
+    setMessages((m) => [...m, { id: nextMsgId("u"), from: "user", text }]);
+    setInput("");
+    setTyping(true);
+    const answer = getPortfolioAnswer(text);
+    const delay = typingDelayMs(answer);
+    window.setTimeout(() => {
+      setTyping(false);
+      setMessages((m) => [...m, { id: nextMsgId("b"), from: "bot", text: answer }]);
+    }, delay);
+  };
 
-      {/* Chat Window */}
+  const showQuickPrompts = messages.length <= 2 && !typing;
+
+  return (
+    <div className="assistant-root" aria-live="polite">
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 20 }}
-            transition={{ duration: 0.22 }}
-            style={{
-              position: "fixed", bottom: "5.5rem", right: "2rem", zIndex: 998,
-              width: 360, height: 500, borderRadius: 20,
-              background: "#FFFFFF", border: "1px solid #E2E8F0",
-              boxShadow: "0 24px 60px rgba(15,23,42,0.14)",
-              display: "flex", flexDirection: "column", overflow: "hidden",
-            }}
-          >
-            {/* Header */}
-            <div style={{ background: "#0F172A", padding: "1.125rem 1.25rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#2563EB", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>🤖</div>
-              <div>
-                <p style={{ color: "#FFFFFF", fontWeight: 700, fontSize: "0.9rem", margin: 0 }}>Ask About Jaswan</p>
-                <p style={{ color: "#94A3B8", fontSize: "0.75rem", margin: 0 }}>Portfolio Assistant</p>
-              </div>
-              <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.375rem" }}>
-                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22C55E" }} />
-                <span style={{ color: "#94A3B8", fontSize: "0.72rem" }}>Online</span>
-              </div>
-            </div>
+            className="assistant-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
-            {/* Messages */}
-            <div style={{ flex: 1, overflowY: "auto", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-              {messages.map((m, i) => (
-                <div key={i} style={{ display: "flex", justifyContent: m.from === "user" ? "flex-end" : "flex-start" }}>
-                  <div style={{
-                    maxWidth: "82%", padding: "0.75rem 1rem", borderRadius: m.from === "user" ? "14px 14px 4px 14px" : "14px 14px 14px 4px",
-                    background: m.from === "user" ? "#2563EB" : "#F8FAFC",
-                    color: m.from === "user" ? "#FFFFFF" : "#1E293B",
-                    fontSize: "0.85rem", lineHeight: 1.6,
-                    border: m.from === "bot" ? "1px solid #E2E8F0" : "none",
-                  }}>
-                    {m.text}
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            className="assistant-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="assistant-title"
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          >
+            <header className="assistant-header">
+              <motion.span
+                className="assistant-header-glow"
+                aria-hidden="true"
+                animate={{ opacity: [0.35, 0.65, 0.35] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="assistant-avatar" aria-hidden="true">
+                <IoSparkles size={18} />
+              </div>
+              <div className="assistant-header-copy">
+                <p id="assistant-title" className="assistant-title">
+                  Portfolio guide
+                </p>
+                <p className="assistant-sub">Grounded answers · Jaswan L</p>
+              </div>
+              <div className="assistant-status">
+                <span className="assistant-status-dot" />
+                <span className="assistant-status-label">Ready</span>
+              </div>
+              <div className="assistant-header-actions">
+                <button
+                  type="button"
+                  className="assistant-icon-btn"
+                  onClick={resetChat}
+                  aria-label="Clear conversation"
+                  title="Clear chat"
+                >
+                  <IoRefresh size={17} />
+                </button>
+                <button
+                  type="button"
+                  className="assistant-icon-btn"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close assistant"
+                >
+                  <IoClose size={20} />
+                </button>
+              </div>
+            </header>
+
+            <div className="assistant-messages" id={listId}>
+              {messages.map((m, index) => (
+                <motion.div
+                  key={m.id}
+                  className={`assistant-row assistant-row--${m.from}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: index > messages.length - 2 ? 0.04 : 0 }}
+                >
+                  {m.from === "bot" && (
+                    <span className="assistant-bubble-avatar" aria-hidden="true">
+                      JL
+                    </span>
+                  )}
+                  <div className={`assistant-bubble assistant-bubble--${m.from}`}>
+                    <MessageBody text={m.text} from={m.from} />
                   </div>
-                </div>
+                </motion.div>
               ))}
               {typing && (
-                <div style={{ display: "flex", gap: 4, padding: "0.75rem 1rem", background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: "14px 14px 14px 4px", width: "fit-content" }}>
-                  {[0, 1, 2].map(i => (
-                    <motion.span key={i} animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.2 }}
-                      style={{ width: 7, height: 7, borderRadius: "50%", background: "#94A3B8", display: "block" }} />
-                  ))}
-                </div>
+                <motion.div
+                  className="assistant-row assistant-row--bot"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <span className="assistant-bubble-avatar" aria-hidden="true">
+                    JL
+                  </span>
+                  <div className="assistant-bubble assistant-bubble--bot assistant-typing" aria-label="Assistant is typing">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        className="assistant-typing-dot"
+                        animate={{ y: [0, -5, 0], opacity: [0.45, 1, 0.45] }}
+                        transition={{ repeat: Infinity, duration: 0.85, delay: i * 0.14 }}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
               )}
               <div ref={endRef} />
             </div>
 
-            {/* Suggestions */}
-            {messages.length <= 1 && (
-              <div style={{ padding: "0 1rem 0.75rem", display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                {SUGGESTIONS.map(s => (
-                  <button key={s} onClick={() => send(s)}
-                    style={{ fontSize: "0.72rem", padding: "0.3rem 0.75rem", borderRadius: 999, background: "#EFF6FF", color: "#2563EB", border: "1px solid #DBEAFE", cursor: "pointer", fontWeight: 600 }}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-            )}
+            <AnimatePresence>
+              {showQuickPrompts && (
+                <motion.div
+                  className="assistant-quick"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                >
+                  <p className="assistant-quick-label">Quick asks</p>
+                  <div className="assistant-quick-grid">
+                    {QUICK_PROMPTS.map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        className="assistant-quick-chip"
+                        onClick={() => send(item.query)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-            {/* Input */}
-            <div style={{ padding: "0.875rem 1rem", borderTop: "1px solid #E2E8F0", display: "flex", gap: "0.625rem" }}>
+            <form
+              className="assistant-compose"
+              onSubmit={(e) => {
+                e.preventDefault();
+                send();
+              }}
+            >
               <input
+                ref={inputRef}
                 value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === "Enter" && send()}
-                placeholder="Ask about skills, projects..."
-                style={{
-                  flex: 1, padding: "0.6rem 0.875rem", borderRadius: 10, border: "1px solid #E2E8F0",
-                  fontSize: "0.85rem", color: "#0F172A", outline: "none", fontFamily: "inherit",
-                  background: "#F8FAFC",
-                }}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about projects, skills, contact…"
+                className="assistant-input"
+                autoComplete="off"
+                aria-label="Message"
+                disabled={typing}
               />
-              <button onClick={() => send()}
-                style={{ width: 38, height: 38, borderRadius: 10, background: "#2563EB", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <IoSend size={16} color="#fff" />
-              </button>
-            </div>
-          </motion.div>
+              <motion.button
+                type="submit"
+                className="assistant-send"
+                disabled={!input.trim() || typing}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                aria-label="Send message"
+              >
+                <IoSend size={17} />
+              </motion.button>
+            </form>
+          </motion.section>
         )}
       </AnimatePresence>
-    </>
+
+      <motion.button
+        type="button"
+        className={`assistant-fab${open ? " assistant-fab--open" : ""}`}
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 1.8, type: "spring", stiffness: 260, damping: 18 }}
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+      >
+        {!open && (
+          <motion.span
+            className="assistant-fab-ring"
+            aria-hidden="true"
+            animate={{ scale: [1, 1.35], opacity: [0.45, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+          />
+        )}
+        {open ? <IoClose size={26} /> : <IoChatbubbleEllipses size={26} />}
+        {!open && <span className="assistant-fab-label">Ask AI</span>}
+      </motion.button>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FaDownload, FaEye } from "react-icons/fa";
 
-const RESUME = "https://drive.google.com/file/d/1GX0Yb0SeTpUuEW1lyxIxLhv8Mp55_xn2/view?usp=drive_link";
+import { RESUME_URL as RESUME } from "../data/links";
 
 export default function Resume() {
   return (

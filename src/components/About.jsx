@@ -1,83 +1,148 @@
 import { motion } from "framer-motion";
-import { FaBrain, FaRocket, FaCogs, FaLightbulb } from "react-icons/fa";
+import { FaBrain, FaRobot, FaCloudUploadAlt, FaCodeBranch } from "react-icons/fa";
+import { onSpot } from "../lib/onSpot";
 
-const cards = [
+const pillars = [
   {
     Icon: FaBrain,
-    label: "Applied AI & Machine Learning",
-    desc: "Building predictive and intelligent applications that solve real-world problems across manufacturing, agriculture, healthcare, and education.",
+    label: "Machine Learning",
+    desc: "Model development, evaluation, SHAP explainability, and predictive systems for maintenance and healthcare.",
   },
   {
-    Icon: FaRocket,
+    Icon: FaRobot,
     label: "Generative & Agentic AI",
-    desc: "Developing RAG systems, AI agents, semantic search workflows, and grounded LLM-powered applications.",
+    desc: "RAG pipelines, LangChain and LangGraph agents, semantic search, embeddings, and grounded LLM applications.",
   },
   {
-    Icon: FaCogs,
-    label: "Production Engineering",
-    desc: "Creating complete solutions with preprocessing pipelines, trained models, FastAPI services, responsive interfaces, and deployment-ready architectures.",
+    Icon: FaCloudUploadAlt,
+    label: "Deployment",
+    desc: "FastAPI and REST services, Streamlit dashboards, AWS-ready workflows, and production-minded interfaces.",
   },
   {
-    Icon: FaLightbulb,
-    label: "Problem Solving & Innovation",
-    desc: "Strengthening algorithmic thinking through competitive programming, hackathons, rapid prototyping, and innovation-focused projects.",
+    Icon: FaCodeBranch,
+    label: "End-to-end delivery",
+    desc: "From datasets and training to APIs and user-facing tools — systems built to be used, not just demonstrated.",
   },
 ];
 
+const focusTags = [
+  "Python",
+  "Machine Learning",
+  "Generative AI",
+  "RAG",
+  "AI Agents",
+  "LangChain",
+  "LangGraph",
+  "FastAPI",
+  "Streamlit",
+  "SHAP",
+  "FAISS",
+  "Scikit-learn",
+];
+
+const pipeline = ["Data", "Model", "Explainability", "API", "Interface"];
+
 export default function About() {
   return (
-    <section id="about" className="section-grey">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-          className="section-header">
-          <p className="section-label">Get To Know Me</p>
-          <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">AI/ML Engineer building intelligent, deployable systems that address real-world challenges.</p>
-        </motion.div>
+    <section id="about" className="section about-section">
+      <div className="about-grid-bg" aria-hidden="true" />
+      <div className="container about-inner">
+        <div className="section-head about-head">
+          <p className="kicker about-kicker">About me</p>
+          <h2 className="section-title about-title">
+            AI student.<br />
+            Systems builder.
+          </h2>
+          <p className="section-sub about-sub">
+            Hands-on experience across ML, Generative AI, and agentic applications — focused on work that ships.
+          </p>
+        </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "3rem", alignItems: "start" }}>
-          <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }}>
-            <p style={{ color: "#64748B", lineHeight: 1.85, marginBottom: "1rem", fontSize: "0.975rem" }}>
-              I am an <strong style={{ color: "#0F172A" }}>AI/ML Engineer</strong> and <strong style={{ color: "#2563EB" }}>B.Tech Artificial Intelligence and Data Science</strong> student at Sri Eshwar College of Engineering, currently maintaining a CGPA of <strong style={{ color: "#0F172A" }}>8.40</strong>.
-            </p>
-            <p style={{ color: "#64748B", lineHeight: 1.85, marginBottom: "1rem", fontSize: "0.975rem" }}>
-              I build end-to-end intelligent systems across <strong style={{ color: "#0F172A" }}>predictive machine learning, Generative AI, Agentic AI, retrieval-augmented generation, computer vision,</strong> and full-stack application development. My projects address real-world challenges in smart manufacturing, agriculture, healthcare, education, and sustainability.
-            </p>
-            <p style={{ color: "#64748B", lineHeight: 1.85, marginBottom: "1rem", fontSize: "0.975rem" }}>
-              I enjoy converting complex problem statements into deployable products by working across the complete development lifecycle — from data preparation, model training, evaluation, and API development to frontend integration and cloud-ready deployment.
-            </p>
-            <p style={{ color: "#64748B", lineHeight: 1.85, marginBottom: "1.5rem", fontSize: "0.975rem" }}>
-              Through internships, national-level hackathons, project development, and consistent competitive programming practice, I have strengthened my technical problem-solving, collaboration, product thinking, and ability to build practical AI solutions.
-            </p>
-
-            {/* Education info */}
-            <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "1.25rem", marginBottom: "1.5rem" }}>
-              <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "#2563EB", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>Current Education</p>
-              <p style={{ color: "#0F172A", fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.2rem" }}>Sri Eshwar College of Engineering</p>
-              <p style={{ color: "#64748B", fontSize: "0.875rem", marginBottom: "0.2rem" }}>B.Tech Artificial Intelligence and Data Science · 2024–2028</p>
-              <p style={{ color: "#2563EB", fontSize: "0.875rem", fontWeight: 600 }}>CGPA: 8.40 (up to IV Semester)</p>
-            </div>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-              {["Python", "LangChain", "FastAPI", "Machine Learning", "RAG", "React", "MongoDB"].map(t => (
-                <span key={t} className="badge">{t}</span>
-              ))}
+        <div className="bento about-bento">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="portrait-frame about-portrait"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}assets/jaswan-portrait.jpg`}
+              alt="Jaswan L — AI & Data Science student"
+            />
+            <div className="portrait-caption about-caption">
+              <p className="serif about-caption-name">Jaswan L</p>
+              <p className="about-caption-meta">
+                B.Tech AI & Data Science · Sri Eshwar College of Engineering
+              </p>
+              <p className="about-caption-meta">Coimbatore · CGPA 8.27/10</p>
             </div>
           </motion.div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            {cards.map((c, i) => (
-              <motion.div key={c.label} initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="card" style={{ display: "flex", alignItems: "flex-start", gap: "1rem", padding: "1.5rem" }}>
-                <div style={{ color: "#2563EB", background: "#EFF6FF", padding: "0.75rem", borderRadius: "12px", flexShrink: 0 }}>
-                  <c.Icon size={18} />
-                </div>
-                <div>
-                  <h3 style={{ color: "#0F172A", fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.4rem" }}>{c.label}</h3>
-                  <p style={{ color: "#64748B", fontSize: "0.875rem", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
-                </div>
+          <div className="about-content-col">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bento-card about-main-card spot"
+              onMouseMove={onSpot}
+            >
+              <p className="about-lead">
+                I am a <strong>B.Tech Artificial Intelligence and Data Science</strong> student at{" "}
+                <strong>Sri Eshwar College of Engineering, Coimbatore</strong>, with practical experience in{" "}
+                machine learning, Generative AI, RAG, AI agents, and Python application development.
+              </p>
+              <p className="about-body">
+                I have built and deployed end-to-end AI/ML systems including{" "}
+                <strong>predictive maintenance and RUL intelligence</strong>,{" "}
+                <strong>multilingual voice AI for farmers</strong>,{" "}
+                <strong>scholarship and scheme recommendation</strong>,{" "}
+                <strong>industrial digital twins</strong>, and{" "}
+                <strong>agentic dataset-security platforms</strong>. I work across model development,
+                evaluation, explainability, semantic search, LLM integration, REST APIs, and Streamlit
+                deployment.
+              </p>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                className="about-pipeline"
+                aria-label="Development workflow"
+              >
+                {pipeline.map((step, i) => (
+                  <span key={step} className="about-pipeline-step">
+                    {step}
+                    {i < pipeline.length - 1 && <span className="about-pipeline-arrow" aria-hidden="true">→</span>}
+                  </span>
+                ))}
               </motion.div>
-            ))}
+
+              <div className="about-tags">
+                {focusTags.map((t) => (
+                  <span key={t} className="chip about-chip">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            <div className="about-pillar-grid">
+              {pillars.map((c, i) => (
+                <motion.div
+                  key={c.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  className="bento-card about-pillar spot"
+                  onMouseMove={onSpot}
+                >
+                  <c.Icon className="about-pillar-icon" size={17} aria-hidden="true" />
+                  <h3 className="about-pillar-title">{c.label}</h3>
+                  <p className="about-pillar-desc">{c.desc}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

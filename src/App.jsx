@@ -1,3 +1,4 @@
+import Ambient from "./components/Ambient";
 import Navbar from "./components/Navbar";
 import ScrollProgress from "./components/ScrollProgress";
 import Hero from "./components/Hero";
@@ -16,6 +17,7 @@ import PortfolioAssistant from "./components/PortfolioAssistant";
 export default function App() {
   return (
     <>
+      <Ambient />
       <ScrollProgress />
       <Navbar />
       <main>

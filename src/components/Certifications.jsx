@@ -1,98 +1,133 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaChevronDown, FaExternalLinkAlt } from "react-icons/fa";
+import { FaTimes, FaExternalLinkAlt } from "react-icons/fa";
 import certifications from "../data/certifications";
+import { onSpot } from "../lib/onSpot";
 
 export default function Certifications() {
-  const [expanded, setExpanded] = useState(null);
+  const [open, setOpen] = useState(null);
 
-  const toggle = (id) => setExpanded(prev => prev === id ? null : id);
+  useEffect(() => {
+    const fn = (e) => {
+      if (e.key === "Escape") setOpen(null);
+    };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <section id="certifications" className="section-white">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="section-header">
-          <p className="section-label">Credentials</p>
-          <h2 className="section-title">Certifications</h2>
-          <p className="section-subtitle">Professional certifications across AI, Machine Learning, and Software Development.</p>
-        </motion.div>
+    <section id="certifications" className="section certs-section">
+      <div className="certs-glow" aria-hidden="true" />
+      <div className="container certs-inner">
+        <div className="section-head">
+          <p className="kicker">Credentials</p>
+          <h2 className="section-title">Receipts, not badges.</h2>
+          <p className="section-sub certs-quote">
+            <span className="certs-quote-mark">“</span>
+            A certificate marks the checkpoint — the projects after it are how you prove you kept going.
+            <span className="certs-quote-mark">”</span>
+          </p>
+        </div>
 
-        <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+        <div className="certs-grid">
           {certifications.map((c, i) => (
-            <motion.div key={c.id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35, delay: i * 0.06 }}>
-              <button
-                onClick={() => toggle(c.id)}
-                aria-expanded={expanded === c.id}
-                aria-controls={`cert-panel-${c.id}`}
-                style={{
-                  width: "100%", background: "#FFFFFF", border: "1px solid #E2E8F0",
-                  borderRadius: expanded === c.id ? "16px 16px 0 0" : 16,
-                  padding: "1.25rem 1.5rem", cursor: "pointer",
-                  display: "flex", alignItems: "center", gap: "1rem",
-                  textAlign: "left", transition: "all 0.2s",
-                }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = "#2563EB"; e.currentTarget.style.background = "#FAFBFF"; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = expanded === c.id ? "#2563EB" : "#E2E8F0"; e.currentTarget.style.background = "#FFFFFF"; }}
-              >
-                {/* Issuer badge */}
-                <span style={{
-                  fontSize: "0.72rem", fontWeight: 700, padding: "0.3rem 0.75rem",
-                  borderRadius: 999, color: c.issuerColor, background: c.issuerBg,
-                  border: `1px solid ${c.issuerColor}30`, whiteSpace: "nowrap", flexShrink: 0,
-                }}>
-                  {c.issuer}
-                </span>
-
-                <span style={{ flex: 1, color: "#0F172A", fontWeight: 600, fontSize: "0.925rem", lineHeight: 1.4 }}>
-                  {c.title}
-                </span>
-
-                <motion.div animate={{ rotate: expanded === c.id ? 180 : 0 }} transition={{ duration: 0.2 }} style={{ flexShrink: 0 }}>
-                  <FaChevronDown size={13} style={{ color: "#64748B" }} />
-                </motion.div>
-              </button>
-
-              <AnimatePresence initial={false}>
-                {expanded === c.id && (
-                  <motion.div
-                    id={`cert-panel-${c.id}`}
-                    role="region"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
-                    style={{ overflow: "hidden" }}
-                  >
-                    <div style={{
-                      background: "#F8FAFC", border: "1px solid #E2E8F0", borderTop: "none",
-                      borderRadius: "0 0 16px 16px", padding: "1.5rem",
-                      display: "flex", gap: "1.5rem", flexWrap: "wrap", alignItems: "flex-start",
-                    }}>
-                      {/* Thumbnail */}
-                      <div style={{ flexShrink: 0, width: 140, height: 96, borderRadius: 10, overflow: "hidden", border: "1px solid #E2E8F0", background: "#FFFFFF" }}>
-                        <img src={c.image} alt={c.title} style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                          onError={e => { e.target.style.display = "none"; }} />
-                      </div>
-
-                      <div style={{ flex: 1, minWidth: 200 }}>
-                        <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "#2563EB", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.625rem" }}>Skills Covered</p>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1rem" }}>
-                          {c.skills.map(s => <span key={s} className="badge" style={{ fontSize: "0.75rem" }}>{s}</span>)}
-                        </div>
-                        {c.credentialUrl && (
-                          <a href={c.credentialUrl} target="_blank" rel="noreferrer" className="btn-primary" style={{ fontSize: "0.82rem", padding: "0.5rem 1rem" }}>
-                            <FaExternalLinkAlt size={11} /> View Certificate
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+            <motion.button
+              key={c.id}
+              type="button"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-24px" }}
+              transition={{ delay: i * 0.04, duration: 0.35 }}
+              whileHover={{ y: -5 }}
+              onClick={() => setOpen(c)}
+              onMouseMove={onSpot}
+              className={`cert-card spot${c.featured ? " cert-card--featured" : ""}`}
+              style={{ "--card-accent": c.accent }}
+            >
+              <span className="cert-rank">{String(i + 1).padStart(2, "0")}</span>
+              <div className="cert-card-bar" aria-hidden="true" />
+              <div className="cert-media">
+                <img src={c.image} alt="" loading="lazy" />
+              </div>
+              <div className="cert-body">
+                <div className="cert-tags">
+                  {c.featured && (
+                    <span className="cert-pill cert-pill--highlight">On resume</span>
+                  )}
+                  <span className="cert-pill cert-pill--issuer">{c.issuer}</span>
+                  <span className="cert-pill">{c.year}</span>
+                </div>
+                <h3 className="cert-title">{c.title}</h3>
+                <p className="cert-hint">Click to view credential</p>
+              </div>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="modal-back"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(null)}
+          >
+            <motion.div
+              className="cert-modal"
+              initial={{ scale: 0.95, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ "--card-accent": open.accent }}
+            >
+              <div className="cert-modal-head">
+                <div>
+                  <p className="cert-modal-issuer">{open.issuer} · {open.year}</p>
+                  <h3 className="cert-modal-title">{open.title}</h3>
+                </div>
+                <button type="button" onClick={() => setOpen(null)} className="btn-ghost cert-modal-close" aria-label="Close">
+                  <FaTimes />
+                </button>
+              </div>
+              <div className="cert-modal-media">
+                <img src={open.image} alt={open.title} />
+              </div>
+              <div className="cert-modal-foot">
+                <div className="cert-modal-skills">
+                  {open.skills.map((s) => (
+                    <span key={s} className="cert-pill">{s}</span>
+                  ))}
+                </div>
+                <div className="cert-modal-actions">
+                  {open.verifyId && (
+                    <span className="cert-verify">ID {open.verifyId}</span>
+                  )}
+                  {open.credentialUrl && (
+                    <a
+                      href={open.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cert-modal-link"
+                    >
+                      Verify
+                      <FaExternalLinkAlt size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

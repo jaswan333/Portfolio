@@ -1,57 +1,157 @@
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from "react-icons/fa";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp, FaDownload } from "react-icons/fa";
+import { RESUME_URL, GITHUB, LINKEDIN, EMAIL } from "../data/links";
+import { onSpot } from "../lib/onSpot";
 
-const RESUME = "https://drive.google.com/file/d/1GX0Yb0SeTpUuEW1lyxIxLhv8Mp55_xn2/view?usp=drive_link";
+const NAV = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "Contact", href: "#contact" },
+];
+
+const SOCIAL = [
+  { Icon: FaGithub, label: "GitHub", href: GITHUB, accent: "#e6e0d4" },
+  { Icon: FaLinkedin, label: "LinkedIn", href: LINKEDIN, accent: "#38bdf8" },
+  { Icon: FaEnvelope, label: "Email", href: `mailto:${EMAIL}`, accent: "#c9a46a" },
+];
+
+const MARQUEE = ["AI/ML", "Agentic systems", "RAG", "Production ML", "Full-stack AI", "Hackathons", "Open to collab"];
 
 export default function Footer() {
+  const [topHover, setTopHover] = useState(false);
+
   return (
     <footer className="footer">
-      <div className="container">
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: "2rem", marginBottom: "2rem" }}>
-          <div>
-            <p style={{ fontWeight: 800, fontSize: "1.25rem", letterSpacing: "-0.02em", marginBottom: "0.4rem" }}>
-              Jaswan<span style={{ color: "#2563EB" }}>.</span>
-            </p>
-            <p style={{ color: "#94A3B8", fontSize: "0.8rem", fontWeight: 500, marginBottom: "0.75rem" }}>AI/ML Engineer</p>
-            <p style={{ color: "#64748B", fontSize: "0.85rem", maxWidth: 300, lineHeight: 1.7 }}>
-              Designed and developed by Jaswan L.<br />
-              Building practical AI systems with measurable real-world impact.
-            </p>
-          </div>
+      <div className="footer-top-band" aria-hidden="true" />
+      <div className="footer-marquee-wrap" aria-hidden="true">
+        <div className="footer-marquee">
+          {[...MARQUEE, ...MARQUEE].map((item, i) => (
+            <span key={`${item}-${i}`} className="footer-marquee-item">
+              {item}
+              <span className="footer-marquee-sep">◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <p style={{ color: "#475569", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.25rem" }}>Navigate</p>
-            {["#about", "#skills", "#projects", "#achievements", "#contact"].map(href => (
-              <a key={href} href={href} className="footer-link" style={{ fontSize: "0.875rem" }}>
-                {href.replace("#", "").charAt(0).toUpperCase() + href.replace("#", "").slice(1)}
-              </a>
-            ))}
-          </div>
+      <div className="container footer-inner">
+        <div className="footer-grid">
+          <motion.div
+            className="footer-brand"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <a href="#hero" className="footer-logo">
+              Jaswan
+            </a>
+            <p className="footer-role">AI/ML Engineer</p>
+            <p className="footer-tagline">
+              Systems with receipts — designed, built, and shipped by Jaswan L.
+            </p>
+          </motion.div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-            <p style={{ color: "#475569", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.25rem" }}>Connect</p>
-            {[
-              { Icon: FaGithub, label: "GitHub", href: "https://github.com/jaswan333" },
-              { Icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jaswan-l-28b6a5333" },
-              { Icon: FaEnvelope, label: "Email", href: "mailto:jaswan.l2024aids@sece.ac.in" },
-            ].map(l => (
-              <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
-                className="footer-link" style={{ display: "flex", alignItems: "center", gap: "0.625rem", fontSize: "0.875rem" }}>
-                <l.Icon size={15} /> {l.label}
-              </a>
-            ))}
-            <a href={RESUME} target="_blank" rel="noreferrer" className="footer-link" style={{ fontSize: "0.875rem" }}>📄 Resume</a>
-          </div>
+          <motion.nav
+            className="footer-nav"
+            aria-label="Footer"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 }}
+          >
+            <p className="footer-col-title">Explore</p>
+            <ul className="footer-nav-list">
+              {NAV.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="footer-nav-link">
+                    <span className="footer-nav-dot" aria-hidden="true" />
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+
+          <motion.div
+            className="footer-connect"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+          >
+            <p className="footer-col-title">Connect</p>
+            <div className="footer-social-grid">
+              {SOCIAL.map((s) => (
+                <motion.a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("http") || s.href.startsWith("mailto") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="footer-social spot"
+                  style={{ "--card-accent": s.accent }}
+                  onMouseMove={onSpot}
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <s.Icon size={18} />
+                  <span>{s.label}</span>
+                </motion.a>
+              ))}
+            </div>
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="footer-resume">
+              <FaDownload size={12} aria-hidden="true" />
+              Resume
+            </a>
+          </motion.div>
         </div>
 
-        <div style={{ borderTop: "1px solid #1E293B", paddingTop: "1.75rem", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-          <p style={{ color: "#475569", fontSize: "0.825rem" }}>© 2025 Jaswan L. All rights reserved.</p>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            style={{ display: "flex", alignItems: "center", gap: "0.5rem", background: "#1E293B", border: "none", borderRadius: 10, padding: "0.5rem 1rem", color: "#94A3B8", fontSize: "0.8rem", cursor: "pointer", transition: "all 0.2s" }}
-            onMouseEnter={e => { e.currentTarget.style.color = "#FFFFFF"; e.currentTarget.style.background = "#2563EB"; }}
-            onMouseLeave={e => { e.currentTarget.style.color = "#94A3B8"; e.currentTarget.style.background = "#1E293B"; }}
-            aria-label="Back to top">
-            <FaArrowUp size={12} /> Back to top
-          </button>
+        <motion.a
+          href="#contact"
+          className="footer-cta spot"
+          style={{ "--card-accent": "#4da3ff" }}
+          onMouseMove={onSpot}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileHover={{ y: -3 }}
+        >
+          <motion.span
+            className="footer-cta-shimmer"
+            aria-hidden="true"
+            animate={{ x: ["-120%", "220%"] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
+          />
+          <span className="footer-cta-copy">
+            <strong>Have a build in mind?</strong>
+            <span>Jump to contact — let&apos;s scope it.</span>
+          </span>
+          <span className="footer-cta-arrow" aria-hidden="true">→</span>
+        </motion.a>
+
+        <div className="footer-bottom">
+          <p className="footer-copy">© 2026 Jaswan L</p>
+          <motion.button
+            type="button"
+            className="footer-top-btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onHoverStart={() => setTopHover(true)}
+            onHoverEnd={() => setTopHover(false)}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            aria-label="Back to top"
+          >
+            <motion.span
+              animate={{ y: topHover ? -3 : 0 }}
+              transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            >
+              <FaArrowUp size={12} />
+            </motion.span>
+            Back to top
+          </motion.button>
         </div>
       </div>
     </footer>

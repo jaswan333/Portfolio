@@ -1,41 +1,62 @@
 import { motion } from "framer-motion";
 import achievements from "../data/achievements";
+import HackathonBanner from "./HackathonBanner";
+import { onSpot } from "../lib/onSpot";
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="section-white">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="section-header">
-          <p className="section-label">Milestones</p>
-          <h2 className="section-title">Achievements</h2>
-          <p className="section-subtitle">Hackathon recognitions and competition milestones.</p>
-        </motion.div>
+    <section id="achievements" className="section achievements-section">
+      <div className="achievements-glow" aria-hidden="true" />
+      <div className="container achievements-inner">
+        <div className="section-head">
+          <p className="kicker">Proof of pressure</p>
+          <h2 className="section-title">Hackathons I survived.</h2>
+          <p className="section-sub achievements-quote">
+            <span className="achievements-quote-mark">“</span>
+            Deadlines compress ideas into demos — these are the rounds where building under pressure became a habit.
+            <span className="achievements-quote-mark">”</span>
+          </p>
+        </div>
 
-        <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <HackathonBanner />
+
+        <div className="achievements-grid">
           {achievements.map((a, i) => (
-            <motion.div key={a.id} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="card"
-              style={{ display: "flex", alignItems: "flex-start", gap: "1.25rem", padding: "1.5rem", borderLeft: "4px solid #2563EB" }}>
-
-              {/* Circular image */}
-              <div style={{ flexShrink: 0 }}>
-                <img
-                  src={a.image}
-                  alt={a.title}
-                  style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover", border: "2px solid #E2E8F0" }}
-                  onError={e => { e.target.style.display = "none"; }}
-                />
+            <motion.article
+              key={a.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-24px" }}
+              transition={{ delay: i * 0.05, duration: 0.4 }}
+              whileHover={{ y: -5 }}
+              className={`achievement-card spot${a.featured ? " achievement-card--featured" : ""}`}
+              style={{ "--card-accent": a.color }}
+              onMouseMove={onSpot}
+            >
+              <motion.span
+                className="achievement-rank"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 + 0.1 }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </motion.span>
+              <div className="achievement-card-bar" aria-hidden="true" />
+              <div className="achievement-media">
+                <img src={a.image} alt={a.title} loading="lazy" />
               </div>
-
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "0.5rem", marginBottom: "0.3rem" }}>
-                  <h3 style={{ color: "#0F172A", fontWeight: 700, fontSize: "0.975rem", lineHeight: 1.35 }}>{a.title}</h3>
-                  <span className="badge" style={{ fontSize: "0.72rem", whiteSpace: "nowrap" }}>{a.year}</span>
+              <div className="achievement-body">
+                <div className="achievement-tags">
+                  {a.featured && <span className="achievement-pill achievement-pill--highlight">Highlight</span>}
+                  <span className="achievement-pill">{a.year}</span>
+                  <span className="achievement-pill achievement-pill--type">{a.type}</span>
                 </div>
-                <p style={{ color: "#2563EB", fontSize: "0.8rem", fontWeight: 600, marginBottom: "0.4rem" }}>{a.org} · {a.type}</p>
-                <p style={{ color: "#64748B", fontSize: "0.875rem", lineHeight: 1.65, margin: 0 }}>{a.description}</p>
+                <h3 className="achievement-title">{a.title}</h3>
+                <p className="achievement-org">{a.org}</p>
+                <p className="achievement-desc">{a.description}</p>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

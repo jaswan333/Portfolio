@@ -2,17 +2,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FaDownload } from "react-icons/fa";
-
-const RESUME = "https://drive.google.com/file/d/1GX0Yb0SeTpUuEW1lyxIxLhv8Mp55_xn2/view?usp=drive_link";
+import { RESUME_URL } from "../data/links";
 const links = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
-  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Profiles", href: "#profiles" },
-  { label: "Certifications", href: "#certifications" },
+  { label: "Proof", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -21,45 +16,46 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
+    const fn = () => setScrolled(window.scrollY > 16);
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
   return (
     <>
-      <nav className="navbar" style={{ boxShadow: scrolled ? "0 1px 8px rgba(15,23,42,0.06)" : "none" }}>
-        <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 68 }}>
-          <a href="#hero" style={{ fontWeight: 800, fontSize: "1.25rem", color: "#0F172A", textDecoration: "none", letterSpacing: "-0.02em" }}>
-            Jaswan<span style={{ color: "#2563EB" }}>.</span>
+      <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
+        <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
+          <a href="#hero" className="display" style={{ fontSize: "1.15rem", color: "var(--paper)" }}>
+            JL<span style={{ color: "var(--teal)" }}>.</span>
           </a>
-
-          {/* Desktop */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }} className="hidden lg:flex">
-            {links.map(l => <a key={l.label} href={l.href} className="nav-link">{l.label}</a>)}
-            <a href={RESUME} target="_blank" rel="noreferrer" className="btn-primary" style={{ marginLeft: "1rem", padding: "0.5rem 1.25rem", fontSize: "0.85rem" }}>
-              <FaDownload size={12} /> Resume
+          <div className="hidden lg:flex" style={{ alignItems: "center", gap: "0.15rem" }}>
+            {links.map((l) => (
+              <a key={l.label} href={l.href} className="nav-link">{l.label}</a>
+            ))}
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn-primary" style={{ marginLeft: "0.8rem", padding: "0.55rem 1.05rem", fontSize: "0.8rem" }}>
+              <FaDownload size={11} /> Resume
             </a>
           </div>
-
-          <button onClick={() => setOpen(!open)} className="lg:hidden"
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#0F172A", fontSize: "1.4rem", padding: "0.25rem" }}>
-            {open ? <HiX /> : <HiMenu />}
+          <button onClick={() => setOpen(!open)} className="lg:hidden" style={{ background: "none", border: "1px solid var(--line)", color: "var(--paper)", borderRadius: 10, padding: "0.4rem 0.5rem" }}>
+            {open ? <HiX size={20} /> : <HiMenu size={20} />}
           </button>
         </div>
       </nav>
-
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}
-            className="lg:hidden"
-            style={{ position: "fixed", top: 68, left: 0, right: 0, zIndex: 99, background: "#FFFFFF", borderBottom: "1px solid #E2E8F0", padding: "1rem 1.5rem", boxShadow: "0 8px 24px rgba(15,23,42,0.08)" }}>
-            {links.map(l => (
-              <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="nav-link"
-                style={{ display: "block", padding: "0.625rem 0.75rem", marginBottom: "0.25rem" }}>{l.label}</a>
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="lg:hidden glass"
+            style={{ position: "fixed", top: 72, left: 0, right: 0, zIndex: 79, padding: "1rem 1.25rem 1.4rem" }}
+          >
+            {links.map((l) => (
+              <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="nav-link" style={{ display: "block", padding: "0.75rem 0.4rem" }}>
+                {l.label}
+              </a>
             ))}
-            <a href={RESUME} target="_blank" rel="noreferrer" className="btn-primary"
-              style={{ marginTop: "0.75rem", width: "100%", justifyContent: "center" }}>
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn-primary" style={{ width: "100%", marginTop: "0.6rem" }}>
               <FaDownload size={12} /> Download Resume
             </a>
           </motion.div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaSchool } from "react-icons/fa";
+import { onSpot } from "../lib/onSpot";
 
 const edu = [
   {
@@ -7,7 +8,9 @@ const edu = [
     institution: "Sri Eshwar College of Engineering",
     degree: "B.Tech Artificial Intelligence and Data Science",
     duration: "2024 – 2028",
-    score: "CGPA: 8.40 (up to IV Semester)",
+    score: "CGPA 8.27/10 · IV sem",
+    color: "#c9a46a",
+    note: "Undergraduate",
   },
   {
     Icon: FaSchool,
@@ -15,6 +18,8 @@ const edu = [
     degree: "Higher Secondary — Class XII",
     duration: "2022 – 2024",
     score: "95.2%",
+    color: "#4da3ff",
+    note: "Higher secondary",
   },
   {
     Icon: FaSchool,
@@ -22,38 +27,77 @@ const edu = [
     degree: "Secondary — Class X",
     duration: "2021 – 2022",
     score: "91.1%",
+    color: "#8fd4c4",
+    note: "Secondary",
   },
 ];
 
 export default function Education() {
   return (
-    <section id="education" className="section-grey">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="section-header">
-          <p className="section-label">Academic Background</p>
-          <h2 className="section-title">Education</h2>
-        </motion.div>
+    <section id="education" className="section edu-section">
+      <div className="edu-glow" aria-hidden="true" />
+      <div className="container edu-inner">
+        <div className="section-head">
+          <p className="kicker">Academic track</p>
+          <h2 className="section-title">Where the math happened.</h2>
+          <p className="section-sub edu-sub">
+            A focused path through AI &amp; Data Science — from school scores to a working engineering degree.
+          </p>
+        </div>
 
-        <div style={{ maxWidth: 800, margin: "0 auto", position: "relative" }}>
-          <div className="timeline-line" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem", paddingLeft: "1rem" }}>
+        <div className="edu-layout">
+          <motion.aside
+            className="edu-portrait"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+          >
+            <div className="edu-portrait-stage">
+              <span className="edu-portrait-orb edu-portrait-orb-a" aria-hidden="true" />
+              <span className="edu-portrait-orb edu-portrait-orb-b" aria-hidden="true" />
+              <motion.img
+                src={`${import.meta.env.BASE_URL}assets/education/jaswan-academic-cutout.png`}
+                alt="Jaswan L, B.Tech Artificial Intelligence and Data Science student"
+                className="edu-portrait-img"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ scale: 1.035, y: -6 }}
+              />
+            </div>
+            <div className="edu-portrait-meta">
+              <p className="serif edu-portrait-name">Jaswan L</p>
+              <p>B.Tech AI &amp; Data Science</p>
+            </div>
+          </motion.aside>
+
+          <div className="edu-cards">
             {edu.map((e, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.12 }}
-                style={{ display: "flex", gap: "1.5rem", alignItems: "flex-start" }}>
-                <div className="timeline-dot">
-                  <e.Icon size={16} style={{ color: "#2563EB" }} />
+              <motion.article
+                key={e.institution}
+                initial={{ opacity: 0, x: 22 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08, duration: 0.4 }}
+                whileHover={{ y: -4, x: 4 }}
+                className="edu-card spot"
+                style={{ "--card-accent": e.color }}
+                onMouseMove={onSpot}
+              >
+                <div className="edu-card-icon" aria-hidden="true">
+                  <e.Icon size={16} />
                 </div>
-                <motion.div whileHover={{ translateY: -2 }} className="card" style={{ flex: 1, padding: "1.5rem" }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.5rem" }}>
-                    <h3 style={{ color: "#0F172A", fontWeight: 700, fontSize: "1rem" }}>{e.institution}</h3>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, padding: "0.3rem 0.875rem", borderRadius: 999, color: "#2563EB", background: "#EFF6FF", border: "1px solid #BFDBFE", whiteSpace: "nowrap" }}>
-                      {e.score}
-                    </span>
+                <div className="edu-card-body">
+                  <div className="edu-card-top">
+                    <h3>{e.institution}</h3>
+                    <span className="edu-score">{e.score}</span>
                   </div>
-                  <p style={{ color: "#64748B", fontSize: "0.9rem", marginBottom: "0.4rem" }}>{e.degree}</p>
-                  <p style={{ color: "#2563EB", fontSize: "0.8rem", fontWeight: 600 }}>{e.duration}</p>
-                </motion.div>
-              </motion.div>
+                  <p className="edu-degree">{e.degree}</p>
+                  <p className="edu-duration">
+                    {e.note} · {e.duration}
+                  </p>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>

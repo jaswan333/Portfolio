@@ -1,25 +1,73 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaEnvelope, FaPhone, FaGithub, FaLinkedin, FaCopy, FaCheck } from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaGithub, FaLinkedin, FaCopy, FaCheck, FaPaperPlane } from "react-icons/fa";
+import { EMAIL, PHONE, PHONE_TEL, GITHUB, LINKEDIN } from "../data/links";
+import { onSpot } from "../lib/onSpot";
 
-const GITHUB = "https://github.com/jaswan333";
-const LINKEDIN = "https://www.linkedin.com/in/jaswan-l-28b6a5333";
-const EMAIL = "jaswan.l2024aids@sece.ac.in";
-const PHONE = "+91 9342984498";
+const FOCUS_AREAS = [
+  { label: "AI/ML Engineering", accent: "#9b7bff" },
+  { label: "Generative AI", accent: "#2ee6c5" },
+  { label: "Agentic AI", accent: "#4da3ff" },
+  { label: "Computer Vision", accent: "#86efac" },
+  { label: "Full-Stack AI", accent: "#c9a46a" },
+];
 
-const preferredAreas = ["AI/ML Engineering", "Generative AI", "Agentic AI", "Computer Vision", "Full-Stack AI Applications"];
+const CHANNELS = [
+  {
+    id: "email",
+    Icon: FaEnvelope,
+    label: "Email",
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
+    accent: "#c9a46a",
+    copy: EMAIL,
+  },
+  {
+    id: "phone",
+    Icon: FaPhone,
+    label: "Phone",
+    value: PHONE,
+    href: PHONE_TEL,
+    accent: "#2ee6c5",
+    copy: PHONE,
+  },
+  {
+    id: "github",
+    Icon: FaGithub,
+    label: "GitHub",
+    value: "github.com/jaswan333",
+    href: GITHUB,
+    accent: "#e6e0d4",
+    external: true,
+  },
+  {
+    id: "linkedin",
+    Icon: FaLinkedin,
+    label: "LinkedIn",
+    value: "Jaswan L",
+    href: LINKEDIN,
+    accent: "#38bdf8",
+    external: true,
+  },
+];
 
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
-  const copy = () => {
+  const copy = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
   };
   return (
-    <button onClick={copy} style={{ background: "none", border: "none", cursor: "pointer", color: copied ? "#16A34A" : "#64748B", padding: "0.25rem", borderRadius: 6, transition: "color 0.2s" }}
-      aria-label={`Copy ${text}`}>
+    <button
+      type="button"
+      onClick={copy}
+      className={`contact-copy${copied ? " contact-copy--done" : ""}`}
+      aria-label={copied ? "Copied" : `Copy ${text}`}
+    >
       {copied ? <FaCheck size={13} /> : <FaCopy size={13} />}
     </button>
   );
@@ -28,7 +76,16 @@ function CopyButton({ text }) {
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", _honey: "" });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null); // null | "loading" | "success"
+  const [status, setStatus] = useState(null);
+  const [activeFocus, setActiveFocus] = useState(null);
+
+  const pickFocus = (label) => {
+    const next = activeFocus === label ? null : label;
+    setActiveFocus(next);
+    if (next && !form.subject.trim()) {
+      setForm((f) => ({ ...f, subject: `Collaboration — ${label}` }));
+    }
+  };
 
   const validate = () => {
     const e = {};
@@ -41,119 +98,207 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (form._honey) return; // honeypot
+    if (form._honey) return;
     const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
     setErrors({});
-
     const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
     if (endpoint) {
       setStatus("loading");
-      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) })
-        .then(r => { if (r.ok) setStatus("success"); else setStatus(null); })
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+        .then((r) => {
+          if (r.ok) setStatus("success");
+          else setStatus(null);
+        })
         .catch(() => setStatus(null));
     } else {
-      // mailto fallback
       const body = encodeURIComponent(`Name: ${form.name}\n\n${form.message}`);
       window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${body}`;
     }
   };
 
-  const field = (key, label, type = "text", rows) => (
-    <div style={{ marginBottom: "1.25rem" }}>
-      <label htmlFor={key} style={{ display: "block", fontSize: "0.82rem", fontWeight: 600, color: "#0F172A", marginBottom: "0.4rem" }}>{label}</label>
-      {rows ? (
-        <textarea id={key} rows={rows} value={form[key]} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-          style={{ width: "100%", padding: "0.75rem 1rem", borderRadius: 12, border: `1px solid ${errors[key] ? "#DC2626" : "#E2E8F0"}`, fontSize: "0.9rem", color: "#0F172A", background: "#FFFFFF", resize: "vertical", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
-      ) : (
-        <input id={key} type={type} value={form[key]} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-          style={{ width: "100%", padding: "0.75rem 1rem", borderRadius: 12, border: `1px solid ${errors[key] ? "#DC2626" : "#E2E8F0"}`, fontSize: "0.9rem", color: "#0F172A", background: "#FFFFFF", outline: "none", boxSizing: "border-box" }} />
-      )}
-      {errors[key] && <p style={{ color: "#DC2626", fontSize: "0.78rem", marginTop: "0.3rem" }}>{errors[key]}</p>}
-    </div>
-  );
-
   return (
-    <section id="contact" className="section-grey">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="section-header">
-          <p className="section-label">Let's Connect</p>
-          <h2 className="section-title">Let's Build Something Intelligent</h2>
-          <p className="section-subtitle">Open to AI/ML internships, research collaborations, hackathons, and projects involving practical AI systems.</p>
-        </motion.div>
+    <section id="contact" className="section contact-section">
+      <div className="contact-glow contact-glow-a" aria-hidden="true" />
+      <div className="contact-glow contact-glow-b" aria-hidden="true" />
+      <div className="container contact-inner">
+        <div className="section-head">
+          <p className="kicker">Let&apos;s connect</p>
+          <h2 className="section-title">Build something sharp.</h2>
+          <p className="section-sub contact-quote">
+            <span className="contact-quote-mark">“</span>
+            Good systems start with a clear problem — tell me what you&apos;re building and where it&apos;s stuck.
+            <span className="contact-quote-mark">”</span>
+          </p>
+        </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "3rem", maxWidth: 1100, margin: "0 auto" }}>
-
-          {/* LEFT */}
-          <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-            {/* Availability */}
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 0.875rem", borderRadius: 999, background: "#F0FDF4", border: "1px solid #BBF7D0", marginBottom: "1.5rem" }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22C55E" }} />
-              <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#15803D" }}>Available for opportunities</span>
-            </div>
-
-            {/* Preferred areas */}
-            <div style={{ marginBottom: "1.75rem" }}>
-              <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "#2563EB", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>Preferred Areas</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                {preferredAreas.map(a => <span key={a} className="badge">{a}</span>)}
+        <div className="contact-layout">
+          <motion.aside
+            className="contact-aside"
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-24px" }}
+            transition={{ duration: 0.45 }}
+          >
+            <motion.div
+              className="contact-status spot"
+              style={{ "--card-accent": "#2ee6c5" }}
+              onMouseMove={onSpot}
+              whileHover={{ y: -2 }}
+            >
+              <span className="contact-status-dot" aria-hidden="true" />
+              <motion.span
+                className="contact-status-dot contact-status-dot--ping"
+                aria-hidden="true"
+                animate={{ scale: [1, 2.2], opacity: [0.55, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              />
+              <div>
+                <p className="contact-status-label">Availability</p>
+                <p className="contact-status-text">Open to AI/ML internships &amp; research collabs</p>
               </div>
+            </motion.div>
+
+            <p className="contact-focus-title">What should we talk about?</p>
+            <div className="contact-focus-row" role="group" aria-label="Focus areas">
+              {FOCUS_AREAS.map((area) => {
+                const on = activeFocus === area.label;
+                return (
+                  <button
+                    key={area.label}
+                    type="button"
+                    className={`contact-focus-chip${on ? " is-active" : ""}`}
+                    style={{ "--chip-accent": area.accent }}
+                    onClick={() => pickFocus(area.label)}
+                    aria-pressed={on}
+                  >
+                    {on && (
+                      <motion.span
+                        layoutId="contact-focus-bg"
+                        className="contact-focus-chip-bg"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="contact-focus-chip-label">{area.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Contact info */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem", marginBottom: "1.75rem" }}>
-              {[
-                { Icon: FaEnvelope, label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, color: "#2563EB", bg: "#EFF6FF" },
-                { Icon: FaPhone, label: "Phone", value: PHONE, href: `tel:+919342984498`, color: "#16A34A", bg: "#F0FDF4" },
-                { Icon: FaGithub, label: "GitHub", value: "github.com/jaswan333", href: GITHUB, color: "#1E293B", bg: "#F8FAFC" },
-                { Icon: FaLinkedin, label: "LinkedIn", value: "Jaswan L", href: LINKEDIN, color: "#2563EB", bg: "#EFF6FF" },
-              ].map(c => (
-                <div key={c.label} style={{ display: "flex", alignItems: "center", gap: "1rem", background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "1rem 1.25rem" }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 12, background: c.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <c.Icon size={17} style={{ color: c.color }} />
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ color: "#64748B", fontSize: "0.72rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.1rem" }}>{c.label}</p>
-                    <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
-                      style={{ color: "#0F172A", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "block" }}>
-                      {c.value}
-                    </a>
-                  </div>
-                  {(c.label === "Email" || c.label === "Phone") && <CopyButton text={c.value} />}
-                </div>
+            <div className="contact-channels">
+              {CHANNELS.map((c, i) => (
+                <motion.a
+                  key={c.id}
+                  href={c.href}
+                  target={c.external ? "_blank" : undefined}
+                  rel={c.external ? "noreferrer" : undefined}
+                  className="contact-channel spot"
+                  style={{ "--card-accent": c.accent }}
+                  onMouseMove={onSpot}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.06 }}
+                  whileHover={{ y: -4, x: 2 }}
+                >
+                  <div className="contact-channel-bar" aria-hidden="true" />
+                  <span className="contact-channel-icon">
+                    <c.Icon size={17} />
+                  </span>
+                  <span className="contact-channel-copy">
+                    <span className="contact-channel-label">{c.label}</span>
+                    <span className="contact-channel-value">{c.value}</span>
+                  </span>
+                  {c.copy ? (
+                    <CopyButton text={c.copy} />
+                  ) : (
+                    <span className="contact-channel-arrow" aria-hidden="true">↗</span>
+                  )}
+                </motion.a>
               ))}
             </div>
+          </motion.aside>
 
-            <p style={{ color: "#64748B", fontSize: "0.82rem" }}>Typically responds within 24 hours.</p>
-          </motion.div>
+          <motion.form
+            className="contact-form spot"
+            style={{ "--card-accent": "#4da3ff" }}
+            onMouseMove={onSpot}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-24px" }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+            onSubmit={handleSubmit}
+            noValidate
+          >
+            <div className="contact-form-bar" aria-hidden="true" />
+            <h3 className="contact-form-title">Send a message</h3>
+            <p className="contact-form-sub">I usually reply within 24 hours.</p>
 
-          {/* RIGHT — Form */}
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-            <div className="card" style={{ padding: "2rem" }}>
-              {status === "success" ? (
-                <div style={{ textAlign: "center", padding: "2rem 0" }}>
-                  <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>✅</div>
-                  <h3 style={{ color: "#0F172A", fontWeight: 700, marginBottom: "0.5rem" }}>Message Sent!</h3>
-                  <p style={{ color: "#64748B", fontSize: "0.9rem" }}>Thanks for reaching out. I'll get back to you soon.</p>
+            {status === "success" ? (
+              <motion.div
+                className="contact-success"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+              >
+                <p className="contact-success-title">Message locked in.</p>
+                <p className="contact-success-sub">Thanks — I&apos;ll get back to you soon.</p>
+              </motion.div>
+            ) : (
+              <>
+                <input
+                  type="text"
+                  name="_honey"
+                  value={form._honey}
+                  onChange={(e) => setForm((f) => ({ ...f, _honey: e.target.value }))}
+                  className="contact-honey"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+                {(["name", "email", "subject"]).map((key) => (
+                  <div key={key} className="contact-field">
+                    <label htmlFor={`contact-${key}`}>{key === "email" ? "Email" : key[0].toUpperCase() + key.slice(1)}</label>
+                    <input
+                      id={`contact-${key}`}
+                      className="contact-input"
+                      type={key === "email" ? "email" : "text"}
+                      value={form[key]}
+                      onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                      autoComplete={key === "email" ? "email" : key === "name" ? "name" : "off"}
+                    />
+                    {errors[key] && <p className="contact-error">{errors[key]}</p>}
+                  </div>
+                ))}
+                <div className="contact-field">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    className="contact-input contact-textarea"
+                    rows={5}
+                    value={form.message}
+                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  />
+                  {errors.message && <p className="contact-error">{errors.message}</p>}
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate>
-                  {/* Honeypot */}
-                  <input type="text" name="_honey" value={form._honey} onChange={e => setForm(f => ({ ...f, _honey: e.target.value }))} style={{ display: "none" }} tabIndex={-1} aria-hidden="true" />
-
-                  {field("name", "Your Name")}
-                  {field("email", "Email Address", "email")}
-                  {field("subject", "Subject")}
-                  {field("message", "Message", "text", 5)}
-
-                  <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center" }} disabled={status === "loading"}>
-                    {status === "loading" ? "Sending…" : "Send Message"}
-                  </button>
-                </form>
-              )}
-            </div>
-          </motion.div>
-
+                <motion.button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={status === "loading"}
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.99 }}
+                >
+                  <FaPaperPlane size={13} aria-hidden="true" />
+                  {status === "loading" ? "Sending…" : "Send the signal"}
+                </motion.button>
+              </>
+            )}
+          </motion.form>
         </div>
       </div>
     </section>

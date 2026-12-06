@@ -1,54 +1,62 @@
 import { motion } from "framer-motion";
 import skillCategories from "../data/skills";
+import { onSpot } from "../lib/onSpot";
+
+const ticker = [
+  "Python", "XGBoost", "SHAP", "LangGraph", "RAG", "FAISS", "FastAPI", "Streamlit",
+  "Groq", "LangChain", "ChromaDB", "Scikit-learn", "AWS", "MySQL", "Computer Vision",
+];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-white">
-      <div className="container">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-          className="section-header">
-          <p className="section-label">Technical Expertise</p>
-          <h2 className="section-title">Skills & Technologies</h2>
-          <p className="section-subtitle">A comprehensive toolkit built through projects, internships, and continuous learning.</p>
-        </motion.div>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "1.5rem" }}>
+    <section id="skills" className="section skills-section">
+      <div className="skills-mesh" aria-hidden="true" />
+      <div className="marquee skills-marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...ticker, ...ticker].map((t, i) => <span key={i}>{t}</span>)}
+        </div>
+      </div>
+      <div className="container skills-inner">
+        <div className="section-head">
+          <p className="kicker">Technical stack</p>
+          <h2 className="section-title">Tools I actually use.</h2>
+          <p className="section-sub skills-sub">
+            Grouped by how I build — from languages and models to deployment and fundamentals.
+          </p>
+        </div>
+        <div className="skills-grid">
           {skillCategories.map((cat, ci) => (
-            <motion.div key={cat.label}
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: ci * 0.07 }}
-              className="card"
-              style={{ padding: "1.75rem", minHeight: 220 }}
+            <motion.article
+              key={cat.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ delay: ci * 0.06, duration: 0.45 }}
+              whileHover={{ y: -5 }}
+              className="skill-card spot"
+              style={{ "--card-accent": cat.color }}
+              onMouseMove={onSpot}
             >
-              {/* Header */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
-                <div style={{ width: 10, height: 10, borderRadius: "50%", background: cat.color, flexShrink: 0 }} />
-                <h3 style={{ fontSize: "0.95rem", fontWeight: 700, color: "#0F172A", margin: 0 }}>{cat.label}</h3>
-              </div>
-              <p style={{ fontSize: "0.8rem", color: "#64748B", marginBottom: "1.25rem", lineHeight: 1.5 }}>{cat.description}</p>
-
-              {/* Skill badges */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+              <div className="skill-card-bar" aria-hidden="true" />
+              <h3 className="skill-card-title">{cat.label}</h3>
+              <p className="skill-card-desc">{cat.description}</p>
+              <div className="skill-chip-row">
                 {cat.skills.map((s, si) => (
-                  <motion.div key={s.name}
-                    initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-                    transition={{ duration: 0.25, delay: si * 0.03 }}
-                    style={{
-                      display: "flex", alignItems: "center", gap: "0.45rem",
-                      padding: "0.4rem 0.875rem", borderRadius: 999,
-                      background: "#F8FAFC", border: "1px solid #E2E8F0",
-                      fontSize: "0.8rem", fontWeight: 600, color: "#1E293B",
-                      whiteSpace: "nowrap", cursor: "default",
-                      transition: "all 0.2s",
-                    }}
-                    whileHover={{ borderColor: cat.color, color: cat.color, background: "#FFFFFF" }}
+                  <motion.span
+                    key={s.name}
+                    className="skill-chip"
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: ci * 0.04 + si * 0.02 }}
+                    whileHover={{ scale: 1.06, y: -1 }}
                   >
-                    <s.Icon size={14} style={{ color: cat.color, flexShrink: 0 }} />
+                    <s.Icon size={13} className="skill-chip-icon" aria-hidden="true" />
                     {s.name}
-                  </motion.div>
+                  </motion.span>
                 ))}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
