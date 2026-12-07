@@ -67,7 +67,7 @@ export default function About() {
             className="portrait-frame about-portrait"
           >
             <img
-              src={asset("education/academic-cutout.png")}
+              src={asset("about/portrait.jpg")}
               alt="Jaswan L — AI & Data Science student"
             />
             <div className="portrait-caption about-caption">

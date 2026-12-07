@@ -1,6 +1,6 @@
 # Static assets layout
 
-All portfolio images and downloads are served from `public/assets/` (Vite copies `public/` as-is).
+All portfolio images and downloads are served from `public/media/` (copied to `dist/media/` on build). Vite JS/CSS lives in `dist/bundled/`.
 
 | Folder | Purpose |
 |--------|---------|

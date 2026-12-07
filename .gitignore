@@ -43,5 +43,5 @@ __pycache__/
 venv
 
 # Optional local media exports
-public/assets/**/*.psd
-public/assets/**/raw/
+public/media/**/*.psd
+public/media/**/raw/

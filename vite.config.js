@@ -5,4 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: '/Portfolio/',
+  build: {
+    // Keep Vite chunks separate from static files in `public/media/` (avoids gh-pages collisions).
+    assetsDir: 'bundled',
+  },
 })

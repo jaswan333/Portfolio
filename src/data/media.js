@@ -1,21 +1,21 @@
 /**
- * Static media lives under `public/assets/`:
+ * Static media lives under `public/media/` (copied to `dist/media/` on build).
  *
- *   hero/          Site hero background
- *   about/         Optional portrait (About uses education cutout)
- *   education/     Academic photo cutout
- *   experience/    Internship proof images
- *   projects/      Project cover screenshots
- *   achievements/  Hackathon cards (+ banner/ carousel)
- *   certificates/  Credential scans & SVG placeholders
+ *   hero/          Hero photo (also bundled copy in src/assets for cache hash)
+ *   about/         About portrait
+ *   education/     Academic cutout
+ *   experience/    Internship proof
+ *   projects/      Project covers
+ *   achievements/  Hackathon cards (+ banner/)
+ *   certificates/  Credential scans
  *   resume/        Resume PDF
- *   placeholders/  Unused fallback art (optional)
+ *   placeholders/  Optional fallback art
  */
 const BASE = import.meta.env.BASE_URL;
 
 export function asset(path) {
-  const normalized = path.replace(/^\/+/, "").replace(/^assets\//, "");
-  return `${BASE}assets/${normalized}`;
+  const normalized = path.replace(/^\/+/, "").replace(/^(media|assets)\//, "");
+  return `${BASE}media/${normalized}`;
 }
 
 export default asset;
